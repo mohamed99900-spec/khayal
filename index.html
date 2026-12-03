@@ -1,0 +1,3770 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07060f" />
+<meta name="robots" content="noindex" />
+<title>خيال ٦ · استوديو صور وفيديو بالذكاء الاصطناعي</title>
+<style>
+
+:root { color-scheme: dark; }
+html, body { margin: 0; padding: 0; background: #07060f; }
+body { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; }
+#kx-root { width: 100%; }
+
+[hidden] { display: none !important; }
+.kx-ic { display: inline-flex; align-items: center; justify-content: center; }
+.kx-ic svg { display: block; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+
+/* app-scroll layout: the app scrolls inside its own viewport-height shell, so
+   fixed overlays (lightbox) always cover exactly what the user sees, even when
+   the viewer embeds the page in an auto-height iframe */
+.kx-shell-scroll { height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+
+.kx-app {
+    --kx-bg: #07060f;
+    --kx-bg-2: #0d0a20;
+    --kx-panel: rgba(255, 255, 255, 0.045);
+    --kx-panel-2: rgba(255, 255, 255, 0.07);
+    --kx-border: rgba(255, 255, 255, 0.1);
+    --kx-ink: #f4f0ff;
+    --kx-ink-2: #b6adda;
+    --kx-gold: #f2c86b;
+    --kx-violet: #8b6ff0;
+    --kx-violet-2: #6238d8;
+    --kx-cyan: #6be0f2;
+    --kx-ok: #7ce7b1;
+    --kx-fail: #ff9b9b;
+    position: relative;
+    direction: rtl;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 0 26px;
+    background: radial-gradient(1200px 520px at 88% -12%, rgba(139, 111, 240, 0.26), transparent 62%),
+        radial-gradient(900px 460px at 6% -4%, rgba(242, 200, 107, 0.12), transparent 58%),
+        linear-gradient(180deg, var(--kx-bg-2) 0%, var(--kx-bg) 46%);
+    color: var(--kx-ink);
+    font-family: 'Segoe UI', 'Noto Kufi Arabic', 'Tahoma', system-ui, -apple-system, sans-serif;
+    border-radius: 26px;
+    overflow: hidden;
+    line-height: 1.8;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    -webkit-font-smoothing: antialiased;
+}
+
+.kx-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.kx-aurora span {
+    position: absolute; display: block; border-radius: 50%; filter: blur(70px); opacity: 0.55;
+    animation: kx-float 16s ease-in-out infinite;
+}
+.kx-aurora span:nth-child(1) { width: 320px; height: 320px; top: -140px; right: -60px; background: rgba(139, 111, 240, 0.6); }
+.kx-aurora span:nth-child(2) { width: 260px; height: 260px; top: 40px; left: -110px; background: rgba(107, 224, 242, 0.28); animation-delay: -5s; }
+.kx-aurora span:nth-child(3) { width: 300px; height: 300px; top: 220px; right: 35%; background: rgba(242, 200, 107, 0.16); animation-delay: -9s; }
+@keyframes kx-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-18px, 22px, 0) scale(1.08); }
+}
+
+.kx-hero { position: relative; padding: 26px 22px 12px; display: flex; flex-direction: column; gap: 14px; }
+.kx-brand { display: flex; align-items: center; gap: 14px; }
+.kx-mark {
+    width: 58px; height: 58px; flex: 0 0 58px; display: grid; place-items: center;
+    border-radius: 18px; font-size: 30px; font-weight: 800; color: #1a1030;
+    background: linear-gradient(140deg, #fdf0cc 0%, var(--kx-gold) 45%, #e9a93f 100%);
+    box-shadow: 0 10px 26px rgba(242, 200, 107, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.kx-brand-text { min-width: 0; }
+.kx-logo {
+    margin: 0; font-size: 38px; line-height: 1.15; font-weight: 800; letter-spacing: 0.5px;
+    background: linear-gradient(120deg, #fff7e2 8%, var(--kx-gold) 46%, #ffffff 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 6px 34px rgba(242, 200, 107, 0.22);
+}
+.kx-tagline { margin: 2px 0 0; color: var(--kx-ink-2); font-size: 13.5px; }
+.kx-hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.kx-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    color: var(--kx-ink); background: var(--kx-panel); border: 1px solid var(--kx-border);
+}
+.kx-pill-gold { color: #2a1c05; background: linear-gradient(120deg, #ffe6a8, var(--kx-gold)); border-color: transparent; }
+
+.kx-tabs {
+    position: relative; display: flex; gap: 6px; margin: 6px 18px 0; padding: 5px;
+    background: rgba(0, 0, 0, 0.34); border: 1px solid var(--kx-border); border-radius: 18px;
+}
+.kx-tab {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 48px; border: 0; border-radius: 13px; cursor: pointer; background: transparent;
+    color: var(--kx-ink-2); font: inherit; font-weight: 700; font-size: 15px;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.kx-tab:hover { color: var(--kx-ink); }
+.kx-tab.is-active {
+    background: linear-gradient(135deg, var(--kx-violet) 0%, var(--kx-violet-2) 100%);
+    color: #fff; box-shadow: 0 8px 22px rgba(98, 56, 216, 0.42);
+}
+.kx-tab span { font-size: 16px; }
+
+.kx-main { position: relative; padding: 18px; }
+.kx-panel { display: flex; flex-direction: column; gap: 16px; }
+.kx-field { display: flex; flex-direction: column; gap: 9px; }
+.kx-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kx-label { font-size: 13px; font-weight: 700; color: var(--kx-ink-2); letter-spacing: 0.2px; }
+.kx-mini {
+    border: 1px solid rgba(242, 200, 107, 0.4); background: rgba(242, 200, 107, 0.1);
+    color: var(--kx-gold); font: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: background 0.18s ease;
+}
+.kx-mini:hover { background: rgba(242, 200, 107, 0.2); }
+.kx-mini:disabled { opacity: 0.55; cursor: progress; }
+
+.kx-textarea {
+    width: 100%; box-sizing: border-box; resize: vertical; min-height: 84px;
+    padding: 14px 16px; border-radius: 16px; font: inherit; font-size: 15px; line-height: 1.75;
+    color: var(--kx-ink); background: rgba(0, 0, 0, 0.32);
+    border: 1px solid var(--kx-border); outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.kx-textarea::placeholder { color: rgba(182, 173, 218, 0.6); }
+.kx-textarea:focus { border-color: rgba(139, 111, 240, 0.7); box-shadow: 0 0 0 3px rgba(139, 111, 240, 0.18); }
+
+.kx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kx-chip {
+    border: 1px solid var(--kx-border); background: var(--kx-panel); color: var(--kx-ink-2);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 12px;
+    cursor: pointer; transition: all 0.16s ease;
+}
+.kx-chip:hover { background: var(--kx-panel-2); color: var(--kx-ink); }
+.kx-chip.is-active {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, rgba(139, 111, 240, 0.95), rgba(98, 56, 216, 0.95));
+    box-shadow: 0 6px 16px rgba(98, 56, 216, 0.32);
+}
+.kx-chip-idea { font-size: 12.5px; font-weight: 500; border-radius: 999px; }
+.kx-chips-ideas { gap: 7px; }
+
+.kx-generate {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; border: 0; border-radius: 16px; cursor: pointer; font: inherit;
+    font-size: 17px; font-weight: 800; color: #fff; overflow: hidden;
+    background: linear-gradient(135deg, #9b7bff 0%, var(--kx-violet-2) 60%, #4a25b8 100%);
+    box-shadow: 0 14px 30px rgba(98, 56, 216, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.kx-generate::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 45%, transparent 70%);
+    transform: translateX(-120%); animation: kx-sheen 4.5s ease-in-out infinite;
+}
+@keyframes kx-sheen { 0%, 62% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.kx-generate:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.kx-generate:disabled { opacity: 0.75; cursor: progress; transform: none; }
+.kx-generate-video { background: linear-gradient(135deg, #ffd98a 0%, #f2a33f 55%, #d97b1c 100%); color: #2a1603; box-shadow: 0 14px 30px rgba(217, 123, 28, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.kx-gen-icon { font-size: 19px; }
+
+.kx-chain-note { margin: -4px 0 0; font-size: 12.5px; color: var(--kx-ink-2); text-align: center; }
+
+.kx-stage {
+    padding: 16px; border-radius: 18px; background: var(--kx-panel);
+    border: 1px solid var(--kx-border); display: flex; flex-direction: column; gap: 12px;
+}
+.kx-stage-top { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.kx-stage-text { flex: 1; min-width: 0; color: var(--kx-ink); font-weight: 600; }
+.kx-stage-time { color: var(--kx-gold); font-weight: 700; font-size: 13px; }
+.kx-spinner {
+    width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18); border-top-color: var(--kx-violet);
+    animation: kx-spin 0.85s linear infinite;
+}
+@keyframes kx-spin { to { transform: rotate(360deg); } }
+.kx-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.kx-bar i {
+    display: block; height: 100%; width: 8%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--kx-violet), var(--kx-cyan));
+    transition: width 0.7s ease;
+}
+.kx-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+.kx-log li { color: var(--kx-ink-2); }
+.kx-log li.is-ok { color: var(--kx-ok); }
+.kx-log li.is-fail { color: var(--kx-fail); }
+.kx-log li.is-run { color: var(--kx-ink); }
+
+.kx-error {
+    padding: 15px 16px; border-radius: 16px; background: rgba(255, 120, 120, 0.1);
+    border: 1px solid rgba(255, 120, 120, 0.32); display: flex; flex-direction: column; gap: 11px;
+}
+.kx-error p { margin: 0; font-size: 14px; color: #ffd9d9; }
+
+.kx-result { display: flex; flex-direction: column; gap: 12px; }
+.kx-frame {
+    position: relative; border-radius: 20px; overflow: hidden; background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 111, 240, 0.12);
+}
+.kx-frame img { display: block; width: 100%; height: auto; }
+.kx-frame-video video { display: block; width: 100%; height: auto; background: #000; }
+.kx-result-prompt { margin: 0; font-size: 14px; color: var(--kx-ink-2); }
+.kx-badge {
+    margin: 0; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: #1c1204; background: linear-gradient(120deg, #ffe6a8, var(--kx-gold));
+}
+.kx-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.kx-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 44px; padding: 0 18px; border-radius: 13px; cursor: pointer;
+    border: 1px solid var(--kx-border); background: var(--kx-panel); color: var(--kx-ink);
+    font: inherit; font-size: 14px; font-weight: 700; text-decoration: none;
+    transition: background 0.16s ease, transform 0.16s ease;
+}
+.kx-btn:hover { background: var(--kx-panel-2); transform: translateY(-1px); }
+.kx-btn-primary { border-color: transparent; background: linear-gradient(135deg, #9b7bff, var(--kx-violet-2)); color: #fff; }
+.kx-btn-small { min-height: 36px; font-size: 12.5px; padding: 0 12px; }
+.kx-hint { margin: 0; font-size: 12px; color: rgba(182, 173, 218, 0.75); }
+
+.kx-history { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; }
+.kx-history-item {
+    position: relative; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--kx-border); background: #000; aspect-ratio: 1 / 1;
+}
+.kx-history-item img, .kx-history-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kx-play {
+    position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; color: #fff;
+    background: rgba(0, 0, 0, 0.32);
+}
+
+.kx-chat { gap: 14px; }
+.kx-chat-list {
+    display: flex; flex-direction: column; gap: 12px; max-height: 460px; overflow-y: auto;
+    padding: 4px 2px; scrollbar-width: thin;
+}
+.kx-msg { display: flex; flex-direction: column; gap: 7px; max-width: 88%; }
+.kx-msg.is-user { align-self: flex-start; align-items: flex-start; }
+.kx-msg.is-assistant { align-self: flex-end; align-items: flex-end; }
+.kx-msg-bubble {
+    padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.85;
+    white-space: pre-wrap; word-break: break-word;
+}
+.kx-msg.is-user .kx-msg-bubble { background: linear-gradient(135deg, rgba(139, 111, 240, 0.95), rgba(98, 56, 216, 0.95)); color: #fff; border-bottom-right-radius: 6px; }
+.kx-msg.is-assistant .kx-msg-bubble { background: var(--kx-panel); border: 1px solid var(--kx-border); border-bottom-left-radius: 6px; }
+.kx-msg.is-failed .kx-msg-bubble { background: rgba(255, 120, 120, 0.12); border-color: rgba(255, 120, 120, 0.3); color: #ffd9d9; }
+.kx-typing { display: inline-flex; align-items: center; gap: 5px; }
+.kx-typing span {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--kx-ink-2);
+    animation: kx-bounce 1.2s ease-in-out infinite;
+}
+.kx-typing span:nth-child(2) { animation-delay: 0.15s; }
+.kx-typing span:nth-child(3) { animation-delay: 0.3s; }
+.kx-typing-note { margin-right: 8px; font-size: 12px; color: var(--kx-ink-2); }
+@keyframes kx-bounce { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+.kx-chat-input { display: flex; gap: 9px; align-items: flex-end; }
+.kx-chat-textarea { min-height: 50px; max-height: 140px; resize: none; padding: 13px 15px; }
+.kx-send {
+    width: 52px; height: 52px; flex: 0 0 52px; border: 0; border-radius: 15px; cursor: pointer;
+    color: #fff; font-size: 19px; background: linear-gradient(135deg, #9b7bff, var(--kx-violet-2));
+    box-shadow: 0 10px 22px rgba(98, 56, 216, 0.34);
+}
+.kx-send:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.kx-clear { align-self: center; border: 0; background: transparent; color: var(--kx-ink-2); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; }
+
+.kx-footer { position: relative; padding: 8px 22px 0; display: flex; flex-direction: column; gap: 9px; align-items: center; text-align: center; }
+.kx-foot-brand { margin: 0; font-size: 13px; font-weight: 700; color: var(--kx-gold); letter-spacing: 0.4px; }
+.kx-foot-note { margin: 0; font-size: 12px; color: rgba(182, 173, 218, 0.8); max-width: 520px; }
+.kx-diag {
+    margin-top: 4px; border: 1px solid var(--kx-border); background: var(--kx-panel); color: var(--kx-ink);
+    font: inherit; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+}
+.kx-diag:disabled { opacity: 0.6; cursor: progress; }
+.kx-diag-out {
+    width: 100%; max-width: 520px; text-align: right; font-size: 12.5px; color: var(--kx-ink-2);
+    background: rgba(0, 0, 0, 0.28); border: 1px solid var(--kx-border); border-radius: 14px; padding: 12px 14px;
+}
+.kx-diag-out p { margin: 0 0 4px; }
+.kx-diag-out p:last-child { margin-bottom: 0; color: rgba(182, 173, 218, 0.75); }
+
+@media (max-width: 560px) {
+    .kx-app { border-radius: 0; }
+    .kx-hero { padding: 20px 16px 10px; }
+    .kx-logo { font-size: 32px; }
+    .kx-mark { width: 50px; height: 50px; flex-basis: 50px; font-size: 26px; border-radius: 15px; }
+    .kx-tabs { margin: 4px 12px 0; }
+    .kx-tab { font-size: 13.5px; min-height: 44px; }
+    .kx-main { padding: 14px 12px; }
+    .kx-generate { font-size: 15.5px; min-height: 52px; }
+    .kx-msg { max-width: 94%; }
+    .kx-chip { font-size: 12px; padding: 7px 12px; }
+}
+
+@media (min-width: 768px) {
+    .kx-hero { padding: 32px 30px 14px; }
+    .kx-main { padding: 22px 30px; }
+    .kx-logo { font-size: 44px; }
+}
+
+/* ---------------- v4 additions ---------------- */
+.kx-app { max-width: 860px; }
+
+.kx-strip {
+    display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.kx-strip::-webkit-scrollbar { display: none; }
+
+.kx-dot {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    font-size: 11.5px; font-weight: 600; color: var(--kx-ink-2);
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--kx-border);
+    background: rgba(0, 0, 0, 0.22);
+}
+.kx-dot i {
+    width: 7px; height: 7px; border-radius: 50%; background: #6f6a8c; flex: 0 0 7px;
+}
+.kx-dot.is-ok i { background: var(--kx-ok); box-shadow: 0 0 8px rgba(124, 231, 177, 0.8); animation: kx-pulse 2.4s ease-in-out infinite; }
+.kx-dot.is-bad i { background: var(--kx-fail); }
+@keyframes kx-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+.kx-smart-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kx-smart {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--kx-border); background: var(--kx-panel); color: var(--kx-ink-2);
+    font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
+    cursor: pointer; transition: all 0.16s ease;
+}
+.kx-smart.is-active {
+    color: #10241a; border-color: transparent;
+    background: linear-gradient(120deg, #b7f5d3, var(--kx-ok));
+    box-shadow: 0 6px 16px rgba(124, 231, 177, 0.25);
+}
+.kx-smart-note { font-size: 12px; color: var(--kx-gold); font-weight: 600; }
+
+.kx-input, .kx-select {
+    width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 13px;
+    font: inherit; font-size: 13.5px; color: var(--kx-ink);
+    background: rgba(0, 0, 0, 0.32); border: 1px solid var(--kx-border); outline: none;
+}
+.kx-input:focus, .kx-select:focus { border-color: rgba(139, 111, 240, 0.7); }
+.kx-horde-pick { display: flex; flex-direction: column; gap: 8px; margin-top: 9px; }
+.kx-select option { background: #14102a; color: var(--kx-ink); }
+
+.kx-chips-scroll {
+    flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
+}
+.kx-chips-scroll .kx-chip { flex: 0 0 auto; }
+
+.kx-generate { box-shadow: 0 14px 30px rgba(98, 56, 216, 0.45), 0 0 0 1px rgba(155, 123, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.24); }
+
+.kx-batch { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.kx-batch.is-multi { grid-template-columns: 1fr 1fr; }
+.kx-frame { position: relative; }
+.kx-frame-save {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(7, 6, 15, 0.68); color: #fff; cursor: pointer;
+    display: grid; place-items: center; backdrop-filter: blur(6px);
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+.kx-frame-save:hover { background: rgba(98, 56, 216, 0.85); transform: translateY(-1px); }
+
+.kx-svc-head { display: flex; flex-direction: column; gap: 8px; }
+.kx-svc-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--kx-ink); }
+.kx-svc-sub { margin: 0; font-size: 13px; color: var(--kx-ink-2); }
+.kx-svc-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 4px; }
+.kx-svc-grid { display: flex; flex-direction: column; gap: 8px; }
+.kx-svc-group { margin: 8px 0 0; font-size: 12.5px; font-weight: 800; color: var(--kx-gold); letter-spacing: 0.3px; }
+.kx-svc-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; border-radius: 14px;
+    background: var(--kx-panel); border: 1px solid var(--kx-border);
+}
+.kx-svc-card .kx-dot { border: 0; background: transparent; padding: 0; }
+.kx-svc-name { font-size: 14px; font-weight: 700; color: var(--kx-ink); flex: 1; }
+.kx-svc-status { font-size: 12px; color: var(--kx-ink-2); }
+.kx-svc-card .kx-dot.is-ok + .kx-svc-name + .kx-svc-status { color: var(--kx-ok); }
+.kx-svc-card .kx-dot.is-bad + .kx-svc-name + .kx-svc-status { color: var(--kx-fail); }
+
+.kx-deep-out { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding: 13px 14px; border-radius: 14px; background: rgba(0,0,0,0.3); border: 1px solid var(--kx-border); }
+.kx-deep-title { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: var(--kx-ink); }
+.kx-deep-row { margin: 0; font-size: 12.5px; }
+.kx-deep-row.is-ok { color: var(--kx-ok); }
+.kx-deep-row.is-bad { color: var(--kx-fail); }
+
+.kx-catalog { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
+.kx-catalog-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--kx-ink); }
+.kx-catalog-title b { color: var(--kx-gold); }
+.kx-catalog-list {
+    display: flex; flex-wrap: wrap; gap: 7px; max-height: 240px; overflow-y: auto;
+    padding: 12px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--kx-border);
+    scrollbar-width: thin;
+}
+.kx-model-tag {
+    font-size: 11.5px; color: var(--kx-ink-2); padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--kx-border); background: var(--kx-panel); direction: ltr;
+}
+
+.kx-lightbox {
+    position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+    background: rgba(4, 3, 10, 0.94); backdrop-filter: blur(10px);
+    padding: 18px; gap: 12px;
+}
+.kx-lightbox[hidden] { display: none !important; }
+.kx-lb-close {
+    align-self: flex-start; width: 44px; height: 44px; border-radius: 14px;
+    border: 1px solid var(--kx-border); background: var(--kx-panel); color: var(--kx-ink);
+    cursor: pointer; display: grid; place-items: center;
+}
+.kx-lb-body { flex: 1; min-height: 0; display: grid; place-items: center; overflow: auto; }
+.kx-lb-body img, .kx-lb-body video { max-width: 100%; max-height: 100%; border-radius: 16px; }
+.kx-lb-bar { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.kx-lb-hint { margin: 0; font-size: 12px; color: var(--kx-ink-2); text-align: center; }
+
+@media (max-width: 560px) {
+    .kx-batch.is-multi { grid-template-columns: 1fr 1fr; }
+    .kx-svc-actions .kx-btn { flex: 1; }
+}
+
+/* v5 video parts */
+.kx-parts { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.kx-part { border: 1px solid rgba(120, 90, 255, 0.35); background: rgba(120, 90, 255, 0.08); color: inherit; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-family: inherit; cursor: pointer; }
+.kx-part.is-active { background: linear-gradient(135deg, #ffd98a, #f2a33f); color: #2a1603; border-color: transparent; font-weight: 700; }
+
+/* ---------- v6 polish: sound, review, richer surfaces ---------- */
+.kx-app { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 30px 80px -30px rgba(98,56,216,0.45); }
+.kx-logo { background: linear-gradient(100deg, #fff 10%, var(--kx-gold) 55%, var(--kx-cyan) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kx-mark { box-shadow: 0 0 0 1px rgba(242,200,107,0.35), 0 10px 30px -8px rgba(139,111,240,0.8); }
+.kx-pill-sound { border-color: rgba(107,224,242,0.4); color: var(--kx-cyan); background: rgba(107,224,242,0.08); }
+.kx-panel { backdrop-filter: blur(6px); }
+.kx-generate { background-size: 200% 100%; transition: transform .15s ease, box-shadow .25s ease, background-position .6s ease; box-shadow: 0 14px 34px -12px rgba(139,111,240,0.75); }
+.kx-generate:hover:not(:disabled) { background-position: 100% 0; transform: translateY(-1px); }
+.kx-generate:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+.kx-chip { transition: background .2s ease, border-color .2s ease, transform .15s ease; }
+.kx-chip:active { transform: scale(0.96); }
+.kx-bar i { background-image: linear-gradient(90deg, var(--kx-violet), var(--kx-cyan), var(--kx-gold)); background-size: 200% 100%; animation: kx-shimmer 2.2s linear infinite; }
+@keyframes kx-shimmer { from { background-position: 0 0; } to { background-position: -200% 0; } }
+.kx-frame { box-shadow: 0 18px 50px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08); }
+.kx-review-toggle { border-style: dashed; }
+.kx-review { margin: 12px 0; padding: 14px; border-radius: 18px; background: rgba(242,200,107,0.07); border: 1px solid rgba(242,200,107,0.3); display: grid; gap: 10px; }
+.kx-review-title { margin: 0; font-size: 0.92rem; color: var(--kx-gold); }
+.kx-eng { margin: 8px 0 0; font-size: 0.85rem; color: var(--kx-ink-2); }
+.kx-eng summary { cursor: pointer; color: var(--kx-cyan); }
+.kx-eng p { direction: ltr; text-align: left; margin: 6px 0 0; line-height: 1.55; }
+.kx-sound { margin-top: 16px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, rgba(107,224,242,0.09), rgba(139,111,240,0.08)); border: 1px solid rgba(107,224,242,0.28); display: grid; gap: 10px; }
+.kx-sound-head { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--kx-cyan); font-size: 1.02rem; }
+.kx-sound-has { color: var(--kx-ok); margin: 0; }
+.kx-sound-status { margin: 0; min-height: 1.2em; font-size: 0.92rem; color: var(--kx-ink-2); }
+.kx-sound-status.is-run { color: var(--kx-gold); }
+.kx-sound-status.is-bad { color: var(--kx-fail); }
+.kx-unmute-row { margin-top: 10px; }
+.kx-svc-card { transition: transform .15s ease; }
+@media (prefers-reduced-motion: reduce) { .kx-bar i, .kx-aurora span { animation: none; } }
+.kx-review-toggle.is-active { background: rgba(242,200,107,0.18); border-color: var(--kx-gold); color: var(--kx-gold); }
+.kx-shell-scroll{height:auto;overflow:visible}
+</style>
+</head>
+<body>
+<div id="kx-root"></div>
+<script>
+/* خيال ٦ — استوديو صور وفيديو بالذكاء الاصطناعي
+ * Vanilla DOM core shared by the hosted File page and the standalone HTML build.
+ * No imports: the hosted app imports this file for its side effect, the standalone
+ * build inlines the compiled script and calls window.KhayalCore.mount().
+ */
+(function () {
+    'use strict';
+
+    var POLL_IMG = 'https://image.pollinations.ai/prompt/';
+    var POLL_TXT = 'https://text.pollinations.ai';
+    var HORDE = 'https://stablehorde.net/api/v2';
+    var HORDE_AGENT = 'khayal-web:6.0:khayal@instinct.local';
+    var HF = {
+        flux2: 'https://black-forest-labs-flux-2-dev.hf.space',
+        fluxDev: 'https://black-forest-labs-flux-1-dev.hf.space',
+        schnell: 'https://black-forest-labs-flux-1-schnell.hf.space',
+        qwen: 'https://qwen-qwen-image.hf.space',
+        qwenFast: 'https://multimodalart-qwen-image-fast.hf.space',
+        kolors: 'https://kwai-kolors-kolors.hf.space',
+        sd35: 'https://stabilityai-stable-diffusion-3-5-large.hf.space',
+        fluxMerged: 'https://multimodalart-flux-1-merged.hf.space',
+        sdxlFlash: 'https://kingnish-sdxl-flash.hf.space',
+        wan: 'https://upsampler-wan-2-2-14b-text-to-video.hf.space',
+        ltx: 'https://lightricks-ltx-video-distilled.hf.space',
+        wanremix: 'https://mastap-wan22-remix-sfw-t2v.hf.space',
+        ltx23: 'https://lightricks-ltx-2-3.hf.space',
+        edge: 'https://innoai-edge-tts-text-to-speech.hf.space',
+        mmaudio: 'https://hkchengrex-mmaudio.hf.space',
+    };
+
+    var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    function arNum(n) {
+        return String(n).replace(/[0-9]/g, function (d) {
+            return AR_DIGITS[Number(d)];
+        });
+    }
+
+    var ICONS = {
+        image:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="M21 15.5l-4.5-4.5-3.5 3.5-2-2L3 19"/></svg>',
+        film:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7.5 5v14M16.5 5v14M3 9.6h4.5M16.5 9.6H21M3 14.4h4.5M16.5 14.4H21"/></svg>',
+        chat:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-4 3v-5.2A7.5 7.5 0 0 1 12.5 4h.5A7 7 0 0 1 20 11z"/></svg>',
+        spark:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+        download:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>',
+        refresh:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>',
+        search:
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/></svg>',
+        bolt:
+            '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h5l-1 8 8-10h-5z"/></svg>',
+        grid:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+        eye:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+        check:
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+        brain:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3c1 0 1.5-.5 1.5-1.5v-13C11 3.5 10.5 3 9.5 3z"/><path d="M14.5 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3c-1 0-1.5-.5-1.5-1.5v-13C13 3.5 13.5 3 14.5 3z"/></svg>',
+        layers:
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+        sound:
+            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+        close:
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+    };
+
+    function sleep(ms) {
+        return new Promise(function (resolve) {
+            window.setTimeout(resolve, ms);
+        });
+    }
+
+    function httpError(status, res) {
+        var e = new Error('http-' + status);
+        e.status = status;
+        e.retryAfter = res ? res.headers.get('retry-after') : null;
+        return e;
+    }
+
+    function isNetworkError(err) {
+        if (!err) return false;
+        return err.name === 'TypeError' || /abort|fetch|network|load failed/i.test(String(err.message || ''));
+    }
+
+    function isQuotaError(err) {
+        return err && (err.status === 429 || err.status === 402 || err.quota === true);
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* translation + smart prompt                                         */
+    /* ---------------------------------------------------------------- */
+
+    function toEnglish(text) {
+        if (!/[؀-ۿ]/.test(text)) return Promise.resolve(text);
+        return fetch(
+            'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=' +
+                encodeURIComponent(text),
+        )
+            .then(function (res) {
+                if (!res.ok) throw new Error('translate');
+                return res.json();
+            })
+            .then(function (data) {
+                var first = data && data[0];
+                if (Array.isArray(first)) {
+                    var out = first
+                        .map(function (seg) {
+                            return Array.isArray(seg) ? seg[0] : '';
+                        })
+                        .filter(Boolean)
+                        .join('');
+                    if (out && out.trim()) return out.trim();
+                }
+                throw new Error('translate-empty');
+            })
+            .catch(function () {
+                return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=ar|en')
+                    .then(function (res) {
+                        return res.ok ? res.json() : null;
+                    })
+                    .then(function (data) {
+                        var out = data && data.responseData && data.responseData.translatedText;
+                        if (typeof out === 'string' && out.trim()) return out.trim();
+                        return text;
+                    })
+                    .catch(function () {
+                        return text;
+                    });
+            });
+    }
+
+    /* LLM rewrite: keeps every instruction in the user's description and
+     * turns it into one precise English generation prompt. */
+    function aiPrompt(text, kind) {
+        var sys =
+            'You are an expert prompt engineer for AI ' +
+            (kind === 'video' ? 'video' : 'image') +
+            ' generation. Rewrite the user description (Arabic or English) into ONE precise English prompt line. ' +
+            'Follow the user instructions exactly and keep every concrete detail: subjects, count, colors, clothes, place, time of day, lighting, camera angle and movement, style and mood. ' +
+            'Do not add explanations, quotes or line breaks. Output only the final English prompt.';
+        var ctrl = new AbortController();
+        var timer = window.setTimeout(function () {
+            ctrl.abort();
+        }, 45000);
+        return fetch(POLL_TXT + '/openai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: 'openai',
+                messages: [
+                    { role: 'system', content: sys },
+                    { role: 'user', content: text },
+                ],
+            }),
+            signal: ctrl.signal,
+        })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.json();
+            })
+            .then(function (data) {
+                window.clearTimeout(timer);
+                var out = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+                out = out ? out.replace(/^["'«»\s]+|["'«»\s]+$/g, '').split('\n')[0].trim() : '';
+                if (!out || out.length < 4) throw new Error('empty-rewrite');
+                return out;
+            })
+            .catch(function (err) {
+                window.clearTimeout(timer);
+                throw err;
+            });
+    }
+
+    /* Reads the Arabic description and pulls out instructions we can act on:
+     * style, orientation and aspect. Returns { style?, size?, aspect?, notes[] }. */
+    function readHints(text) {
+        var notes = [];
+        var out = { notes: notes };
+        var styleMap = [
+            [/أنمي|انمي|كرتون|مانجا/, 'anime', 'أنمي'],
+            [/سينمائي|سينما|فيلم/, 'cinematic', 'سينمائي'],
+            [/واقعي|حقيقي|فوتو|تصوير فوتوغرافي|فوتوغراف/, 'realistic', 'واقعي'],
+            [/فانتاز|سحري|خيالي/, 'fantasy', 'فانتازيا'],
+            [/زيتي|لوحة|مرسومة/, 'oil', 'زيتي'],
+            [/ثلاثي الأبعاد|ثلاثي الابعاد|3d|٣d|تري دي/, '3d', 'ثلاثي الأبعاد'],
+        ];
+        for (var i = 0; i < styleMap.length; i += 1) {
+            if (styleMap[i][0].test(text)) {
+                out.style = String(styleMap[i][1]);
+                notes.push('نمط ' + styleMap[i][2]);
+                break;
+            }
+        }
+        if (/عرضي|عريض|بانوراما|عرضان|١٦:٩|16:9/.test(text)) {
+            out.shape = 'wide';
+            notes.push('عرضي');
+        } else if (/طولي|عمودي|ستوري|رفيع|٩:١٦|9:16/.test(text)) {
+            out.shape = 'tall';
+            notes.push('طولي');
+        } else if (/مربع/.test(text)) {
+            out.shape = 'square';
+            notes.push('مربع');
+        }
+        return out;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* media helpers                                                      */
+    /* ---------------------------------------------------------------- */
+
+    function fetchBlob(url, timeoutMs, mustBe) {
+        var ctrl = new AbortController();
+        var timer = window.setTimeout(function () {
+            ctrl.abort();
+        }, timeoutMs);
+        return fetch(url, { signal: ctrl.signal })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.blob();
+            })
+            .then(function (blob) {
+                var okType = !mustBe || blob.type.indexOf(mustBe) === 0;
+                if (!okType || blob.size < 2000) {
+                    var e = new Error('bad-media');
+                    e.status = 402;
+                    throw e;
+                }
+                return blob;
+            })
+            .then(function (blob) {
+                window.clearTimeout(timer);
+                return blob;
+            })
+            .catch(function (err) {
+                window.clearTimeout(timer);
+                throw err;
+            });
+    }
+
+    function extractMediaUrl(body, exts) {
+        var urls = String(body).match(/https?:\/\/[^"'\s\\]+/g) || [];
+        for (var i = 0; i < urls.length; i += 1) {
+            var u = urls[i].replace(/\\\//g, '/');
+            var clean = u.split('?')[0].toLowerCase();
+            for (var j = 0; j < exts.length; j += 1) {
+                if (clean.slice(-exts[j].length) === exts[j]) return u;
+            }
+        }
+        return null;
+    }
+
+    /* One gradio job through the queue protocol: gives real error text (quota,
+     * retry time) and works the same for GPU and CPU spaces. */
+    var DEP_CACHE = {};
+    var LAST_QUOTA = null;
+
+    function getDepId(base, endpoint) {
+        var key = base + '|' + endpoint;
+        if (!DEP_CACHE[key]) {
+            DEP_CACHE[key] = fetch(base + '/config')
+                .then(function (r) {
+                    if (!r.ok) throw httpError(r.status, r);
+                    return r.json();
+                })
+                .then(function (cfg) {
+                    var deps = (cfg && cfg.dependencies) || [];
+                    for (var i = 0; i < deps.length; i += 1) {
+                        if (deps[i].api_name === endpoint) return deps[i].id;
+                    }
+                    throw new Error('no-endpoint');
+                })
+                .catch(function (e) {
+                    delete DEP_CACHE[key];
+                    throw e;
+                });
+        }
+        return DEP_CACHE[key];
+    }
+
+    function gradioJob(base, endpoint, data, timeoutMs, onTick) {
+        var ctrl = new AbortController();
+        var timer = window.setTimeout(function () {
+            ctrl.abort();
+        }, timeoutMs);
+        var started = Date.now();
+        var ticker = onTick
+            ? window.setInterval(function () {
+                  onTick(Math.round((Date.now() - started) / 1000));
+              }, 1000)
+            : null;
+        var session = 'kx' + Math.random().toString(36).slice(2, 12);
+        function done() {
+            window.clearTimeout(timer);
+            if (ticker) window.clearInterval(ticker);
+        }
+        return getDepId(base, endpoint)
+            .then(function (id) {
+                return fetch(base + '/gradio_api/queue/join', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: data, fn_index: id, session_hash: session }),
+                    signal: ctrl.signal,
+                });
+            })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return fetch(base + '/gradio_api/queue/data?session_hash=' + session, { signal: ctrl.signal });
+            })
+            .then(function (out) {
+                if (!out.ok) throw httpError(out.status, out);
+                return out.text();
+            })
+            .then(function (body) {
+                done();
+                var failed = /"success":\s*false/.test(body) || !/"msg":\s*"process_completed"/.test(body);
+                if (failed) {
+                    var e = new Error('provider-error');
+                    var m = body.match(/"error":\s*"([^"]*)"/);
+                    var text = m ? m[1] : '';
+                    if (/quota|exceeded|authenticate|gpu/i.test(text + body.slice(-400))) {
+                        e.status = 429;
+                        e.quota = true;
+                        var t = text.match(/Try again in (\d+):(\d+):(\d+)/);
+                        if (t) {
+                            e.retrySecs = Number(t[1]) * 3600 + Number(t[2]) * 60 + Number(t[3]);
+                            LAST_QUOTA = { secs: e.retrySecs, at: Date.now() };
+                        }
+                    } else {
+                        e.status = 503;
+                    }
+                    throw e;
+                }
+                return body;
+            })
+            .catch(function (err) {
+                done();
+                throw err;
+            });
+    }
+
+    function imageDims(blob, fallbackW, fallbackH) {
+        return createImageBitmap(blob)
+            .then(function (bmp) {
+                var dims = { w: bmp.width, h: bmp.height };
+                if (bmp.close) bmp.close();
+                return dims;
+            })
+            .catch(function () {
+                return { w: fallbackW, h: fallbackH };
+            });
+    }
+
+    function videoDims(blob) {
+        return new Promise(function (resolve) {
+            var v = document.createElement('video');
+            v.preload = 'metadata';
+            var url = URL.createObjectURL(blob);
+            var settled = false;
+            function finish(dims) {
+                if (settled) return;
+                settled = true;
+                URL.revokeObjectURL(url);
+                resolve(dims);
+            }
+            v.onloadedmetadata = function () {
+                finish({ w: v.videoWidth, h: v.videoHeight, d: v.duration });
+            };
+            v.onerror = function () {
+                finish({ w: 0, h: 0, d: 0 });
+            };
+            v.src = url;
+            window.setTimeout(function () {
+                finish({ w: v.videoWidth || 0, h: v.videoHeight || 0, d: v.duration || 0 });
+            }, 6000);
+        });
+    }
+
+    function b64ToBlob(b64, type) {
+        var bin = window.atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: type });
+    }
+
+    function pickSeed(ctx) {
+        return ctx.seed !== null && ctx.seed !== undefined ? ctx.seed : Math.floor(Math.random() * 1000000);
+    }
+
+    function hfDims(w, h, maxDim, step) {
+        var scale = Math.min(1, maxDim / Math.max(w, h));
+        var round = function (n) {
+            return Math.max(256, Math.round((n * scale) / step) * step);
+        };
+        return { w: round(w), h: round(h) };
+    }
+
+    function hfImage(base, endpoint, data, timeoutMs, onTick) {
+        return gradioJob(base, endpoint, data, timeoutMs, onTick).then(function (body) {
+            var url = extractMediaUrl(body, ['.webp', '.png', '.jpg', '.jpeg']);
+            if (!url) throw new Error('no-image');
+            return fetchBlob(url, 90000, 'image/');
+        });
+    }
+
+    function hfVideo(base, endpoint, data, timeoutMs, onTick) {
+        return gradioJob(base, endpoint, data, timeoutMs, onTick).then(function (body) {
+            var url = extractMediaUrl(body, ['.mp4', '.webm']);
+            if (!url) throw new Error('no-video');
+            return fetchBlob(url, 120000, 'video/');
+        });
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* precise prompt engine                                              */
+    /* ---------------------------------------------------------------- */
+
+    var NEG_RE = /(?:^|[\s،,.؛])(?:بدون|من غير|مفيش|متحطش|ماتحطش|ما تحطش|مش عايز|مش عاوز|بلاش|من دون)\s+([^،,.؛\n]+)/g;
+
+    function splitNegatives(text) {
+        var negs = [];
+        var positive = text.replace(NEG_RE, function (all, what) {
+            var w = String(what).replace(/^\s+|\s+$/g, '');
+            if (w) negs.push(w);
+            return ' ';
+        });
+        return { positive: positive.replace(/\s{2,}/g, ' ').trim() || text, negatives: negs };
+    }
+
+    var COLOR_WORDS = ['red', 'blue', 'green', 'yellow', 'black', 'white', 'orange', 'purple', 'pink', 'brown', 'gold', 'golden', 'silver', 'gray', 'grey', 'turquoise', 'violet'];
+    var NUM_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'twin', 'pair', 'couple', 'dozen'];
+
+    /* Words the user gave us that the rewrite must not lose: colors, counts, digits. */
+    function missingFacts(literal, rewritten) {
+        var low = rewritten.toLowerCase();
+        var missing = [];
+        var clauses = literal.split(/[,.;]+/);
+        clauses.forEach(function (c) {
+            var words = c.toLowerCase().match(/[a-z0-9]+/g) || [];
+            var lost = words.some(function (w) {
+                return (COLOR_WORDS.indexOf(w) >= 0 || NUM_WORDS.indexOf(w) >= 0 || /^\d+$/.test(w)) && low.indexOf(w) < 0;
+            });
+            if (lost && c.trim()) missing.push(c.trim());
+        });
+        return missing;
+    }
+
+    function translateClauses(text) {
+        var parts = text
+            .split(/[،,.\n؛!؟?]+/)
+            .map(function (p) {
+                return p.trim();
+            })
+            .filter(Boolean);
+        if (!parts.length) return Promise.resolve(text);
+        return Promise.all(
+            parts.map(function (p) {
+                return toEnglish(p);
+            }),
+        ).then(function (arr) {
+            return arr.join(', ');
+        });
+    }
+
+    function parseJsonLoose(s) {
+        if (!s) return null;
+        var a = s.indexOf('{');
+        var b = s.lastIndexOf('}');
+        if (a < 0 || b <= a) return null;
+        try {
+            return JSON.parse(s.slice(a, b + 1));
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function llmPrecise(original, literal, negEn, kind) {
+        var video = kind === 'video';
+        var sys =
+            'You convert a user description (Egyptian/Modern Arabic or English) into a precise prompt for an AI ' +
+            (video ? 'video' : 'image') +
+            ' generator. Reply with ONE JSON object only: {"prompt":"...","negative":"...","sound":"..."}. ' +
+            'STRICT RULES: keep EVERY detail the user gave: each subject, exact counts, colors, clothing, materials, ages, left/right/behind/above positions, place, time of day, weather, camera angle and movement, mood. ' +
+            'Never drop, soften or change a detail. Never add people, animals, objects, text or brands the user did not ask for. Keep any quoted text exactly. ' +
+            'Order inside the prompt: main subject and count, action, setting, time and lighting, camera and framing, style. ' +
+            'Use concrete visual words, no poetry, no explanations. ' +
+            (video
+                ? 'For video describe what moves and how, over time, in present tense; mention camera movement only if the user asked for one, otherwise say the camera stays steady. '
+                : '') +
+            '"negative" lists only what the user explicitly did not want, plus generic quality flaws. ' +
+            '"sound" is a short English description of the natural sounds this scene would have (empty string if image).';
+        var user = 'ARABIC/ORIGINAL: ' + original + '\nLITERAL TRANSLATION: ' + literal + (negEn ? '\nUSER DOES NOT WANT: ' + negEn : '');
+        var ctrl = new AbortController();
+        var timer = window.setTimeout(function () {
+            ctrl.abort();
+        }, 40000);
+        return fetch(POLL_TXT + '/openai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: 'openai',
+                messages: [
+                    { role: 'system', content: sys },
+                    { role: 'user', content: user },
+                ],
+            }),
+            signal: ctrl.signal,
+        })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.json();
+            })
+            .then(function (data) {
+                window.clearTimeout(timer);
+                var out = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+                var obj = parseJsonLoose(out || '');
+                if (!obj || typeof obj.prompt !== 'string' || obj.prompt.length < 4) throw new Error('bad-json');
+                return obj;
+            })
+            .catch(function (err) {
+                window.clearTimeout(timer);
+                throw err;
+            });
+    }
+
+    /* Full pipeline: negatives out, clause-by-clause translation, LLM rewrite under strict rules,
+     * then a check that colors/counts survived. Always resolves with something usable. */
+    function buildPrompt(text, kind, smart) {
+        var split = splitNegatives(text);
+        var notes = [];
+        return Promise.all([
+            translateClauses(split.positive),
+            split.negatives.length ? translateClauses(split.negatives.join(', ')) : Promise.resolve(''),
+        ]).then(function (pair) {
+            var literal = pair[0];
+            var negEn = pair[1];
+            if (negEn) notes.push('ممنوع: ' + split.negatives.join('، '));
+            function finish(prompt, negative, sound, how) {
+                var miss = missingFacts(literal, prompt);
+                if (miss.length) {
+                    prompt = prompt + ', ' + miss.join(', ');
+                    notes.push('رجّعنا تفاصيل كانت هتضيع');
+                }
+                return { english: prompt, negative: negative || '', sound: sound || '', notes: notes, how: how, literal: literal };
+            }
+            if (!smart) return finish(literal, negEn, '', 'literal');
+            return llmPrecise(text, literal, negEn, kind)
+                .then(function (obj) {
+                    var neg = [negEn, obj.negative || ''].filter(Boolean).join(', ');
+                    return finish(String(obj.prompt).replace(/\s+/g, ' ').trim(), neg, String(obj.sound || ''), 'ai');
+                })
+                .catch(function () {
+                    notes.push('الذكاء مش متاح، استخدمنا ترجمة حرفية دقيقة');
+                    return finish(literal, negEn, '', 'literal');
+                });
+        });
+    }
+
+    var NEG_PROMPT = 'blurry, low quality, worst quality, watermark, text, logo, deformed, distorted, ugly, bad anatomy';
+
+    /* ---------------------------------------------------------------- */
+    /* image providers                                                    */
+    /* ---------------------------------------------------------------- */
+
+    function pollinationsUrl(text, w, h, model, seed) {
+        var cw = Math.min(1024, Math.max(256, Math.round(w / 8) * 8));
+        var ch = Math.min(1024, Math.max(256, Math.round(h / 8) * 8));
+        return (
+            POLL_IMG +
+            encodeURIComponent(text) +
+            '?width=' +
+            cw +
+            '&height=' +
+            ch +
+            '&seed=' +
+            seed +
+            '&nologo=true&model=' +
+            model
+        );
+    }
+
+    function pollFetch(url, ctx) {
+        return fetchBlob(url, 120000, 'image/').catch(function (err) {
+            if (err && err.status === 402 && !ctx.cancelled()) {
+                /* free tier: one image per 45s per IP. wait it out once instead of skipping */
+                var left = 47;
+                var tick = function () {
+                    if (ctx.cancelled()) throw new Error('cancelled');
+                    if (left <= 0) return fetchBlob(url, 120000, 'image/');
+                    ctx.onTick && ctx.onTick(left);
+                    left -= 1;
+                    return sleep(1000).then(tick);
+                };
+                return tick();
+            }
+            throw err;
+        });
+    }
+
+    function hordeDims(w, h) {
+        var scale = Math.min(1, 576 / Math.max(w, h));
+        var round64 = function (n) {
+            return Math.max(64, Math.round(n / 64) * 64);
+        };
+        return { w: round64(w * scale), h: round64(h * scale) };
+    }
+
+    function hordeImage(text, w, h, model, onTick, cancelled) {
+        var dims = hordeDims(w, h);
+        return fetch(HORDE + '/generate/async', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                apikey: '0000000000',
+                'Client-Agent': HORDE_AGENT,
+            },
+            body: JSON.stringify({
+                prompt: text,
+                params: { width: dims.w, height: dims.h, n: 1, steps: 20, sampler_name: 'k_euler' },
+                nsfw: false,
+                censor_nsfw: true,
+                models: model ? [model] : ['stable_diffusion'],
+                r2: false,
+            }),
+        })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.json();
+            })
+            .then(function (job) {
+                if (!job || !job.id) throw new Error('no-horde-id');
+                var deadline = Date.now() + 300000;
+                function check() {
+                    if (cancelled()) throw new Error('cancelled');
+                    if (Date.now() > deadline) throw httpError(504);
+                    return fetch(HORDE + '/generate/check/' + job.id)
+                        .then(function (res) {
+                            if (!res.ok) throw httpError(res.status, res);
+                            return res.json();
+                        })
+                        .then(function (state) {
+                            if (state.faulted) throw httpError(500);
+                            if (state.done) return true;
+                            if (state.is_possible === false) throw httpError(422);
+                            onTick(state.queue_position || 0, Math.round(state.wait_time || 0));
+                            return sleep(5000).then(check);
+                        });
+                }
+                return check().then(function () {
+                    return fetch(HORDE + '/generate/status/' + job.id);
+                });
+            })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.json();
+            })
+            .then(function (status) {
+                var gen = status && status.generations && status.generations[0];
+                if (!gen || !gen.img) throw new Error('no-horde-image');
+                if (gen.censored) throw httpError(422);
+                if (gen.img.indexOf('http') === 0) return fetchBlob(gen.img, 45000, 'image/');
+                return b64ToBlob(gen.img, 'image/webp');
+            });
+    }
+
+    function qwenAspect(w, h) {
+        var r = w / h;
+        var opts = [
+            ['1:1', 1],
+            ['16:9', 16 / 9],
+            ['9:16', 9 / 16],
+            ['4:3', 4 / 3],
+            ['3:4', 3 / 4],
+            ['3:2', 3 / 2],
+            ['2:3', 2 / 3],
+        ];
+        var best = '1:1';
+        var bestD = 99;
+        for (var i = 0; i < opts.length; i += 1) {
+            var d = Math.abs(opts[i][1] - r);
+            if (d < bestD) {
+                bestD = d;
+                best = opts[i][0];
+            }
+        }
+        return best;
+    }
+
+    /* Every provider: key, Arabic name, probe (cheap liveness URL), run(ctx) -> Blob. */
+    var IMAGE_PROVIDERS = [
+        {
+            key: 'flux2',
+            name: 'فلاكس ٢ برو',
+            probe: HF.flux2 + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1216, 32);
+                return hfImage(
+                    HF.flux2,
+                    'infer',
+                    [ctx.text, [], pickSeed(ctx), ctx.seed == null, d.w, d.h, ctx.quality === 'fast' ? 18 : 28, 4, ctx.quality !== 'fast'],
+                    200000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'qwen',
+            name: 'كوين إيمج',
+            probe: HF.qwen + '/gradio_api/info',
+            run: function (ctx) {
+                return hfImage(
+                    HF.qwen,
+                    'infer',
+                    [ctx.text, pickSeed(ctx), ctx.seed == null, qwenAspect(ctx.w, ctx.h), 4, ctx.quality === 'fast' ? 24 : 45, true],
+                    240000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'fluxdev',
+            name: 'فلاكس ١ ديف',
+            probe: HF.fluxDev + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1152, 32);
+                return hfImage(
+                    HF.fluxDev,
+                    'infer',
+                    [ctx.text, pickSeed(ctx), ctx.seed == null, d.w, d.h, 3.5, ctx.quality === 'fast' ? 16 : 28],
+                    200000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'schnell',
+            name: 'فلاكس ١ شنل',
+            probe: HF.schnell + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1152, 32);
+                return hfImage(HF.schnell, 'infer', [ctx.text, pickSeed(ctx), ctx.seed == null, d.w, d.h, 4], 150000, ctx.onTick);
+            },
+        },
+        {
+            key: 'sd35',
+            name: 'إس دي ٣.٥ لارج',
+            probe: HF.sd35 + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1024, 64);
+                return hfImage(
+                    HF.sd35,
+                    'infer',
+                    [ctx.text, ctx.neg || NEG_PROMPT, pickSeed(ctx), ctx.seed == null, d.w, d.h, 4.5, ctx.quality === 'fast' ? 16 : 28],
+                    200000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'kolors',
+            name: 'كولورز',
+            probe: HF.kolors + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1024, 64);
+                return hfImage(
+                    HF.kolors,
+                    'infer',
+                    [ctx.text, null, 0.5, ctx.neg || NEG_PROMPT, pickSeed(ctx), ctx.seed == null, d.w, d.h, 5, ctx.quality === 'fast' ? 14 : 25],
+                    200000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'fluxmerged',
+            name: 'فلاكس ميرجد',
+            probe: HF.fluxMerged + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1152, 32);
+                return hfImage(
+                    HF.fluxMerged,
+                    'infer',
+                    [ctx.text, pickSeed(ctx), ctx.seed == null, d.w, d.h, 3.5, ctx.quality === 'fast' ? 4 : 8],
+                    150000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'sdxlflash',
+            name: 'إس دي إكس إل فلاش',
+            probe: HF.sdxlFlash + '/gradio_api/info',
+            run: function (ctx) {
+                var d = hfDims(ctx.w, ctx.h, 1024, 64);
+                return hfImage(
+                    HF.sdxlFlash,
+                    'run',
+                    [ctx.text, ctx.neg || NEG_PROMPT, true, pickSeed(ctx), d.w, d.h, 2, 4, ctx.seed == null],
+                    120000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'qwenfast',
+            name: 'كوين السريع',
+            probe: HF.qwenFast + '/gradio_api/info',
+            run: function (ctx) {
+                return hfImage(
+                    HF.qwenFast,
+                    'infer',
+                    [ctx.text, pickSeed(ctx), ctx.seed == null, qwenAspect(ctx.w, ctx.h), 4, ctx.quality === 'fast' ? 6 : 10, true],
+                    150000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'pollgpt',
+            name: 'جي بي تي إيمج',
+            probe: 'https://image.pollinations.ai/models',
+            run: function (ctx) {
+                return pollFetch(pollinationsUrl(ctx.text, ctx.w, ctx.h, 'gptimage', pickSeed(ctx)), ctx);
+            },
+        },
+        {
+            key: 'pollsana',
+            name: 'سانا',
+            probe: 'https://image.pollinations.ai/models',
+            run: function (ctx) {
+                return pollFetch(pollinationsUrl(ctx.text, ctx.w, ctx.h, 'sana', pickSeed(ctx)), ctx);
+            },
+        },
+        {
+            key: 'horde',
+            name: 'مكتبة المجتمع',
+            probe: HORDE + '/status/heartbeat',
+            run: function (ctx) {
+                return hordeImage(ctx.text, ctx.w, ctx.h, ctx.model || null, ctx.onQueue, ctx.cancelled);
+            },
+        },
+    ];
+
+    var QUALITY_ORDER = ['flux2', 'qwen', 'fluxdev', 'schnell', 'sd35', 'kolors', 'fluxmerged', 'sdxlflash', 'qwenfast', 'pollgpt', 'pollsana', 'horde'];
+    var FAST_ORDER = ['pollsana', 'sdxlflash', 'qwenfast', 'schnell', 'kolors', 'pollgpt', 'fluxmerged', 'sd35', 'fluxdev', 'qwen', 'flux2', 'horde'];
+
+    /* ---------------------------------------------------------------- */
+    /* video providers                                                    */
+    /* ---------------------------------------------------------------- */
+
+    var VIDEO_ASPECTS = [
+        { id: 'wide', label: 'عريض ١٦:٩', wan: '16:9 (832x480)', ltx: { w: 704, h: 512 }, w: 832, h: 480 },
+        { id: 'tall', label: 'طولي ٩:١٦', wan: '9:16 (480x832)', ltx: { w: 512, h: 704 }, w: 480, h: 832 },
+        { id: 'square', label: 'مربع ١:١', wan: '1:1 (640x640)', ltx: { w: 640, h: 640 }, w: 640, h: 640 },
+        { id: 'classic', label: 'كلاسيك ٤:٣', wan: '4:3 (768x576)', ltx: { w: 704, h: 544 }, w: 768, h: 576 },
+        { id: 'portrait', label: 'بورتريه ٣:٤', wan: '3:4 (576x768)', ltx: { w: 544, h: 704 }, w: 576, h: 768 },
+    ];
+
+    var WAN_NEG = '色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 风格, 作品, 画作, 静止, 整体发灰, 最差质量, 低质量, 丑陋的, 残缺的, 多余的手指, 画得不好的手部, 画得不好的脸部, 畸形的, 毁容的, 形态畸形的肢体, 手指融合, 静止不动, 杂乱的背景, 三条腿, 背景人很多, 倒着走';
+
+    /* Upload a blob to a gradio space and get back FileData for API params. */
+    function spaceUpload(base, blob, name) {
+        var fd = new FormData();
+        fd.append('files', blob, name);
+        return fetch(base + '/gradio_api/upload', { method: 'POST', body: fd })
+            .then(function (r) {
+                if (!r.ok) throw httpError(r.status, r);
+                return r.json();
+            })
+            .then(function (paths) {
+                if (!paths || !paths[0]) throw new Error('no-upload-path');
+                return {
+                    path: paths[0],
+                    url: base + '/gradio_api/file=' + paths[0],
+                    orig_name: name,
+                    mime_type: blob.type || 'image/png',
+                    size: blob.size,
+                    meta: { _type: 'gradio.FileData' },
+                };
+            });
+    }
+
+    /* Grab the last frame of a video blob as a PNG (for chaining). */
+    function lastFrameOf(videoBlob) {
+        return new Promise(function (resolve, reject) {
+            var url = URL.createObjectURL(videoBlob);
+            var v = document.createElement('video');
+            v.muted = true;
+            v.preload = 'auto';
+            v.src = url;
+            var settled = false;
+            function bad(e) {
+                if (settled) return;
+                settled = true;
+                URL.revokeObjectURL(url);
+                reject(e);
+            }
+            v.onloadeddata = function () {
+                try {
+                    v.currentTime = Math.max(0, (v.duration || 0) - 0.05);
+                } catch (e) {
+                    bad(e);
+                }
+            };
+            v.onseeked = function () {
+                if (settled) return;
+                try {
+                    var c = document.createElement('canvas');
+                    c.width = v.videoWidth || 704;
+                    c.height = v.videoHeight || 512;
+                    var cx = c.getContext('2d');
+                    if (!cx) throw new Error('no-ctx');
+                    cx.drawImage(v, 0, 0, c.width, c.height);
+                    c.toBlob(function (b) {
+                        if (b) {
+                            settled = true;
+                            URL.revokeObjectURL(url);
+                            resolve(b);
+                        } else {
+                            bad(new Error('no-frame-blob'));
+                        }
+                    }, 'image/png');
+                } catch (e) {
+                    bad(e);
+                }
+            };
+            v.onerror = function () {
+                bad(new Error('frame-decode-fail'));
+            };
+            window.setTimeout(function () {
+                bad(new Error('frame-timeout'));
+            }, 15000);
+        });
+    }
+
+    /* LTX-2.3 makes the video AND its soundtrack in one pass (image-to-video, so the
+     * first frame comes from a free image service). Verified: h264 + aac out. */
+    function LTX23_RUN(frameBlob, ctx) {
+        return spaceUpload(HF.ltx23, frameBlob, 'khayal-frame.jpg').then(function (fd) {
+            var soundHint = ctx.sound ? ' Sound: ' + ctx.sound + '.' : '';
+            return hfVideo(
+                HF.ltx23,
+                'generate_video',
+                [fd, ctx.text + soundHint, Math.max(2, Math.min(5, ctx.duration)), false, pickSeed(ctx), true, ctx.aspect.ltx.h, ctx.aspect.ltx.w],
+                420000,
+                ctx.onTick,
+            );
+        });
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* sound: ambience synth, Egyptian voice-over, AI sound, local mixing  */
+    /* ---------------------------------------------------------------- */
+
+    var SOUND_SERVICES = [
+        { key: 'edge', name: 'تعليق صوتي مصري (سلمى وشاكر)', probe: HF.edge + '/gradio_api/info' },
+        { key: 'mmaudio', name: 'صوت ذكي للفيديو (إم إم أوديو)', probe: HF.mmaudio + '/gradio_api/info' },
+    ];
+
+    var AMBIENCES = [
+        { id: 'waves', label: 'موج بحر', re: /موج|بحر|شاطئ|ساحل|محيط|ocean|sea\b|wave|beach|shore/i },
+        { id: 'rain', label: 'مطر', re: /مطر|شتا|غيث|rain/i },
+        { id: 'storm', label: 'عاصفة ورعد', re: /عاصف|رعد|برق|storm|thunder/i },
+        { id: 'wind', label: 'رياح', re: /ريح|رياح|هوا|صحرا|wind|desert/i },
+        { id: 'fire', label: 'نار وحطب', re: /نار|حريق|موقد|شمعة|fire|campfire|flame/i },
+        { id: 'forest', label: 'غابة وطيور', re: /غاب|شجر|طير|عصاف|حقل|جنينة|forest|bird|tree|field|garden/i },
+        { id: 'city', label: 'مدينة', re: /مدين|شارع|زحمة|سيار|city|street|car\b|traffic/i },
+        { id: 'calm', label: 'موسيقى هادية', re: /هادي|حلم|قمر|ليل|calm|dream|night/i },
+        { id: 'space', label: 'فضاء', re: /فضاء|نجوم|مجرة|كوكب|space|galaxy|star/i },
+    ];
+
+    function guessAmbience(text) {
+        for (var i = 0; i < AMBIENCES.length; i += 1) {
+            if (AMBIENCES[i].re.test(text)) return AMBIENCES[i].id;
+        }
+        return 'calm';
+    }
+
+    function rngMaker(seed) {
+        var a = seed >>> 0;
+        return function () {
+            a += 0x6d2b79f5;
+            var t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    /* Builds a mono Float32Array of procedural ambience. Pure math, so it works on every phone. */
+    function synthAmbience(id, secs, sr) {
+        var n = Math.max(1, Math.floor(secs * sr));
+        var out = new Float32Array(n);
+        var rnd = rngMaker(12345 + id.length * 77);
+        var PI2 = Math.PI * 2;
+        var brown = 0;
+        var lp1 = 0;
+        var lp2 = 0;
+        var lp3 = 0;
+        function white() {
+            return rnd() * 2 - 1;
+        }
+        function brownStep() {
+            brown = (brown + 0.02 * white()) / 1.02;
+            return brown * 3.5;
+        }
+        var events = [];
+        var i;
+        function addEvents(ratePerSec, make) {
+            var count = Math.floor(ratePerSec * secs);
+            for (i = 0; i < count; i += 1) events.push(make(Math.floor(rnd() * n)));
+        }
+        var env = new Float32Array(n);
+        if (id === 'rain' || id === 'storm') {
+            addEvents(id === 'storm' ? 90 : 60, function (at) {
+                return { at: at, len: Math.floor(sr * 0.004), amp: 0.2 + rnd() * 0.3, kind: 'tick' };
+            });
+        }
+        if (id === 'fire') {
+            addEvents(14, function (at) {
+                return { at: at, len: Math.floor(sr * (0.004 + rnd() * 0.01)), amp: 0.3 + rnd() * 0.7, kind: 'tick' };
+            });
+        }
+        if (id === 'forest') {
+            addEvents(1.1, function (at) {
+                return { at: at, len: Math.floor(sr * 0.14), amp: 0.12 + rnd() * 0.1, kind: 'bird', f0: 2400 + rnd() * 2400, sweep: (rnd() - 0.5) * 1600, rep: 1 + Math.floor(rnd() * 3) };
+            });
+        }
+        if (id === 'storm') {
+            [0.25, 0.62].forEach(function (p) {
+                events.push({ at: Math.floor(n * p), len: Math.floor(sr * 2.4), amp: 0.9, kind: 'thunder' });
+            });
+        }
+        events.forEach(function (ev) {
+            for (var k = 0; k < ev.len && ev.at + k < n; k += 1) {
+                var x = k / ev.len;
+                if (ev.kind === 'tick') env[ev.at + k] += ev.amp * Math.exp(-x * 6) * white();
+                else if (ev.kind === 'thunder') env[ev.at + k] += ev.amp * Math.min(1, x * 8) * Math.exp(-x * 3.2) * 0.9;
+                else if (ev.kind === 'bird') {
+                    for (var r = 0; r < ev.rep; r += 1) {
+                        var off = Math.floor(r * sr * 0.16);
+                        var idx = ev.at + off + k;
+                        if (idx >= n) continue;
+                        var f = ev.f0 + ev.sweep * x;
+                        env[idx] += ev.amp * Math.sin(PI2 * f * (k / sr)) * Math.sin(Math.PI * x);
+                    }
+                }
+            }
+        });
+        for (i = 0; i < n; i += 1) {
+            var t = i / sr;
+            var s = 0;
+            var b = brownStep();
+            var w = white();
+            if (id === 'waves') {
+                var swell = 0.5 + 0.5 * Math.sin(PI2 * 0.11 * t + 0.6);
+                swell = swell * swell;
+                lp1 += 0.05 * (w - lp1);
+                var foam = w - lp1;
+                s = b * (0.25 + 0.75 * swell) + foam * 0.16 * swell * swell;
+            } else if (id === 'rain') {
+                lp1 += 0.35 * (w - lp1);
+                s = (w - lp1) * 0.22 + b * 0.06 + env[i] * 0.5;
+            } else if (id === 'storm') {
+                lp1 += 0.35 * (w - lp1);
+                lp2 += 0.01 * (b - lp2);
+                s = (w - lp1) * 0.2 + env[i] * (0.4 + lp2 * 2.2) + b * 0.1;
+            } else if (id === 'wind') {
+                var a = 0.02 + 0.03 * (0.5 + 0.5 * Math.sin(PI2 * 0.17 * t));
+                lp1 += a * (w - lp1);
+                lp2 += a * (lp1 - lp2);
+                s = lp2 * (5 + 3 * Math.sin(PI2 * 0.08 * t));
+            } else if (id === 'fire') {
+                lp1 += 0.5 * (w - lp1);
+                s = b * 0.45 + (w - lp1) * 0.05 + env[i] * 0.6;
+            } else if (id === 'forest') {
+                lp1 += 0.03 * (w - lp1);
+                lp2 += 0.03 * (lp1 - lp2);
+                s = lp2 * 3 * (0.6 + 0.4 * Math.sin(PI2 * 0.12 * t)) + env[i];
+            } else if (id === 'city') {
+                lp1 += 0.08 * (w - lp1);
+                lp2 += 0.08 * (lp1 - lp2);
+                lp3 += 0.002 * (lp2 - lp3);
+                s = b * 0.55 + (lp2 - lp3) * 3 * (0.6 + 0.4 * Math.sin(PI2 * 0.3 * t)) + 0.02 * Math.sin(PI2 * 110 * t);
+            } else if (id === 'space') {
+                lp1 += 0.01 * (w - lp1);
+                s =
+                    0.18 * Math.sin(PI2 * 55 * t) * (0.7 + 0.3 * Math.sin(PI2 * 0.2 * t)) +
+                    0.1 * Math.sin(PI2 * 82.4 * t + Math.sin(PI2 * 0.1 * t) * 2) +
+                    lp1 * 2.2 +
+                    0.025 * Math.sin(PI2 * 880 * t) * Math.max(0, Math.sin(PI2 * 0.23 * t));
+            } else {
+                /* calm: soft slow pad, A minor 7 */
+                var trem = 0.65 + 0.35 * Math.sin(PI2 * 0.18 * t);
+                s =
+                    0.16 * Math.sin(PI2 * 220 * t) * trem +
+                    0.12 * Math.sin(PI2 * 261.63 * t + 0.4) * (1.1 - trem) +
+                    0.1 * Math.sin(PI2 * 329.63 * t + 0.9) * trem +
+                    0.07 * Math.sin(PI2 * 392 * t) * (1.1 - trem) +
+                    b * 0.03;
+            }
+            out[i] = s;
+        }
+        var peak = 0.001;
+        for (i = 0; i < n; i += 1) peak = Math.max(peak, Math.abs(out[i]));
+        var fade = Math.min(n / 2, Math.floor(sr * 0.2));
+        for (i = 0; i < n; i += 1) {
+            var g = 0.7 / peak;
+            if (i < fade) g *= i / fade;
+            if (n - i < fade) g *= (n - i) / fade;
+            out[i] *= g;
+        }
+        return out;
+    }
+
+    var VOICES = [
+        { id: 'ar-EG-SalmaNeural - ar-EG (Female)', label: 'سلمى (صوت بنت مصري)' },
+        { id: 'ar-EG-ShakirNeural - ar-EG (Male)', label: 'شاكر (صوت ولد مصري)' },
+    ];
+
+    function ttsVoice(text, voiceId, onTick) {
+        return gradioJob(HF.edge, 'tts_interface', [text, voiceId, 0, 0], 90000, onTick).then(function (body) {
+            var url = extractMediaUrl(body, ['.mp3', '.wav', '.ogg']);
+            if (!url) throw new Error('no-audio');
+            return fetchBlob(url, 60000, '');
+        });
+    }
+
+    /* MMAudio: reads the video and returns the same video with a matching soundtrack. */
+    function aiSound(videoBlob, prompt, secs, onTick) {
+        return spaceUpload(HF.mmaudio, videoBlob, 'khayal-clip.mp4').then(function (fd) {
+            return hfVideo(HF.mmaudio, 'video_to_audio', [fd, prompt || '', 'music, speech', -1, 25, 4.5, Math.max(1, Math.min(8, Math.round(secs * 10) / 10))], 300000, onTick);
+        });
+    }
+
+    function pickRecorderType() {
+        var list = [
+            'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+            'video/mp4',
+            'video/webm;codecs=vp9,opus',
+            'video/webm;codecs=vp8,opus',
+            'video/webm',
+        ];
+        if (!window.MediaRecorder || !window.MediaRecorder.isTypeSupported) return '';
+        for (var i = 0; i < list.length; i += 1) {
+            if (window.MediaRecorder.isTypeSupported(list[i])) return list[i];
+        }
+        return '';
+    }
+
+    /* Plays the silent clip into a canvas and records canvas + mixed audio into one file. */
+    function mixSoundIntoVideo(videoBlob, tracks, onProgress) {
+        return new Promise(function (resolve, reject) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC || !window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+                reject(new Error('no-recorder'));
+                return;
+            }
+            var mime = pickRecorderType();
+            var ac = new AC();
+            var url = URL.createObjectURL(videoBlob);
+            var v = document.createElement('video');
+            v.muted = true;
+            v.playsInline = true;
+            v.preload = 'auto';
+            v.src = url;
+            var settled = false;
+            var timers = [];
+            function cleanup() {
+                timers.forEach(function (t) {
+                    window.clearInterval(t);
+                    window.clearTimeout(t);
+                });
+                try {
+                    ac.close();
+                } catch (e) {
+                    /* ignore */
+                }
+                URL.revokeObjectURL(url);
+            }
+            function fail(e) {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                reject(e);
+            }
+            v.onerror = function () {
+                fail(new Error('video-decode'));
+            };
+            v.onloadedmetadata = function () {
+                try {
+                    var w = v.videoWidth || 704;
+                    var h = v.videoHeight || 512;
+                    var dur = v.duration || 3.5;
+                    var canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    var cx = canvas.getContext('2d');
+                    var dest = ac.createMediaStreamDestination();
+                    var starts = [];
+                    tracks.forEach(function (tr) {
+                        var buf = ac.createBuffer(1, tr.data.length, tr.rate);
+                        buf.copyToChannel(tr.data, 0);
+                        var src = ac.createBufferSource();
+                        src.buffer = buf;
+                        var gain = ac.createGain();
+                        gain.gain.value = tr.gain;
+                        src.connect(gain);
+                        gain.connect(dest);
+                        starts.push(src);
+                    });
+                    var stream = canvas.captureStream(30);
+                    dest.stream.getAudioTracks().forEach(function (t) {
+                        stream.addTrack(t);
+                    });
+                    var chunks = [];
+                    var rec = mime ? new window.MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 }) : new window.MediaRecorder(stream);
+                    rec.ondataavailable = function (e) {
+                        if (e.data && e.data.size) chunks.push(e.data);
+                    };
+                    rec.onstop = function () {
+                        if (settled) return;
+                        settled = true;
+                        var type = rec.mimeType || mime || 'video/webm';
+                        var blob = new Blob(chunks, { type: type.split(';')[0] });
+                        cleanup();
+                        if (blob.size < 2000) reject(new Error('empty-recording'));
+                        else resolve(blob);
+                    };
+                    var begun = Date.now();
+                    function stopAll() {
+                        if (rec.state !== 'inactive') rec.stop();
+                    }
+                    ac.resume().catch(function () {});
+                    rec.start(250);
+                    starts.forEach(function (s) {
+                        s.start(0);
+                    });
+                    v.currentTime = 0;
+                    v.play()
+                        .then(function () {
+                            timers.push(
+                                window.setInterval(function () {
+                                    cx.drawImage(v, 0, 0, w, h);
+                                    if (onProgress) onProgress(Math.min(1, (Date.now() - begun) / 1000 / Math.max(dur, audioSecs)));
+                                }, 33),
+                            );
+                        })
+                        .catch(fail);
+                    var audioSecs = 0;
+                    tracks.forEach(function (tr) {
+                        audioSecs = Math.max(audioSecs, tr.data.length / tr.rate);
+                    });
+                    /* a voice-over longer than the clip: hold the last frame until the voice ends */
+                    v.onended = function () {
+                        var left = Math.max(0, audioSecs - (Date.now() - begun) / 1000);
+                        timers.push(window.setTimeout(stopAll, 300 + left * 1000));
+                    };
+                    timers.push(window.setTimeout(stopAll, (Math.max(dur, audioSecs) + 5) * 1000));
+                } catch (e) {
+                    fail(e);
+                }
+            };
+        });
+    }
+
+    function decodeAudioBlob(blob) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return Promise.reject(new Error('no-audio-context'));
+        var ac = new AC();
+        return blob.arrayBuffer().then(function (ab) {
+            return new Promise(function (resolve, reject) {
+                ac.decodeAudioData(
+                    ab,
+                    function (buf) {
+                        var ch = buf.getChannelData(0);
+                        var copy = new Float32Array(ch.length);
+                        copy.set(ch);
+                        try {
+                            ac.close();
+                        } catch (e) {
+                            /* ignore */
+                        }
+                        resolve({ data: copy, rate: buf.sampleRate });
+                    },
+                    function (e) {
+                        reject(e || new Error('decode'));
+                    },
+                );
+            });
+        });
+    }
+
+    function vext(blob) {
+        return blob && blob.type && blob.type.indexOf('webm') >= 0 ? '.webm' : '.mp4';
+    }
+
+    /* Verified today (real generation, no API key, from a clean browser):
+     * ltx 5-15s, wan 15s, wanremix 28s. Fastest first. */
+    var VIDEO_PROVIDERS = [
+        {
+            key: 'ltx',
+            name: 'إل تي إكس',
+            probe: HF.ltx + '/gradio_api/info',
+            canExtend: true,
+            run: function (ctx) {
+                var frames = Math.min(257, Math.round(ctx.duration * 24) + 1);
+                return hfVideo(
+                    HF.ltx,
+                    'text_to_video',
+                    [
+                        ctx.text,
+                        'worst quality, inconsistent motion, blurry, jittery, distorted, watermark, text' + (ctx.neg ? ', ' + ctx.neg : ''),
+                        null,
+                        null,
+                        ctx.aspect.ltx.h,
+                        ctx.aspect.ltx.w,
+                        'text-to-video',
+                        ctx.duration,
+                        frames,
+                        pickSeed(ctx),
+                        true,
+                        1,
+                        true,
+                    ],
+                    330000,
+                    ctx.onTick,
+                );
+            },
+            extend: function (ctx) {
+                return spaceUpload(HF.ltx, ctx.frameBlob, 'khayal-last-frame.png').then(function (fileData) {
+                    var frames = Math.min(257, Math.round(ctx.duration * 24) + 1);
+                    return hfVideo(
+                        HF.ltx,
+                        'image_to_video',
+                        [
+                            ctx.text,
+                            'worst quality, inconsistent motion, blurry, jittery, distorted, watermark, text' + (ctx.neg ? ', ' + ctx.neg : ''),
+                            fileData,
+                            null,
+                            ctx.aspect.ltx.h,
+                            ctx.aspect.ltx.w,
+                            'image-to-video',
+                            ctx.duration,
+                            frames,
+                            pickSeed(ctx),
+                            true,
+                            1,
+                            true,
+                        ],
+                        330000,
+                        ctx.onTick,
+                    );
+                });
+            },
+        },
+        {
+            key: 'wan',
+            name: 'وان ٢.٢',
+            probe: HF.wan + '/gradio_api/info',
+            run: function (ctx) {
+                return hfVideo(
+                    HF.wan,
+                    'generate_video',
+                    [
+                        ctx.text,
+                        ctx.aspect.wan,
+                        ctx.quality === 'fast' ? 4 : 6,
+                        WAN_NEG + (ctx.neg ? ', ' + ctx.neg : ''),
+                        ctx.duration,
+                        1,
+                        1,
+                        pickSeed(ctx),
+                        true,
+                    ],
+                    330000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'wanremix',
+            name: 'وان ريميكس',
+            probe: HF.wanremix + '/gradio_api/info',
+            run: function (ctx) {
+                return hfVideo(
+                    HF.wanremix,
+                    'generate_video',
+                    [ctx.text, WAN_NEG + (ctx.neg ? ', ' + ctx.neg : ''), Math.max(1, Math.min(5, ctx.duration)), ctx.quality === 'fast' ? 4 : 8, 1.0, pickSeed(ctx), true],
+                    300000,
+                    ctx.onTick,
+                );
+            },
+        },
+        {
+            key: 'ltx23',
+            name: 'إل تي إكس ٢.٣ (فيديو بصوت)',
+            probe: HF.ltx23 + '/gradio_api/info',
+            hasAudio: true,
+            canExtend: true,
+            run: function (ctx) {
+                var getFrame = ctx.getFrame
+                    ? ctx.getFrame()
+                    : Promise.reject(new Error('no-frame'));
+                return getFrame.then(function (frameBlob) {
+                    return LTX23_RUN(frameBlob, ctx);
+                });
+            },
+            extend: function (ctx) {
+                return LTX23_RUN(ctx.frameBlob, ctx);
+            },
+        },
+    ];
+
+    /* ---------------------------------------------------------------- */
+    /* error copy                                                         */
+    /* ---------------------------------------------------------------- */
+
+    function imageErrorText(err) {
+        if (err && err.status === 413) return 'الوصف طويل أوي. اختصره شوية وجرب تاني.';
+        if (isNetworkError(err)) return 'مفيش اتصال بخدمات التوليد من الشبكة اللي انت عليها. جرب واي فاي أو بيانات، وروح لتبويب "الخدمات" واضغط "فحص سريع للكل".';
+        return 'الخدمات المجانية كلها مزنوقة دلوقتي (الحصة المجانية من الشبكة دي خلصت). جرب شبكة تانية أو استنى دقيقتين واضغط "إعادة المحاولة" — الصور بترجع تشتغل لوحدها.';
+    }
+
+    function quotaWait() {
+        if (!LAST_QUOTA) return '';
+        var left = LAST_QUOTA.secs - Math.round((Date.now() - LAST_QUOTA.at) / 1000);
+        if (left <= 0) return '';
+        var h = Math.floor(left / 3600);
+        var m = Math.ceil((left % 3600) / 60);
+        var txt = h > 0 ? arNum(h) + ' ساعة' + (m > 0 && h < 6 ? ' و' + arNum(m) + ' دقيقة' : '') : arNum(m) + ' دقيقة';
+        return 'الحصة هترجع بعد حوالي ' + txt + ' (حسب رد الخدمة نفسها). ';
+    }
+
+    function videoErrorText(err) {
+        if (isNetworkError(err)) return 'مفيش اتصال بخدمات الفيديو من الشبكة اللي انت عليها. جرب واي فاي أو بيانات، وروح لتبويب "الخدمات" واضغط "تجربة توليد حقيقية".';
+        if (isQuotaError(err)) return quotaWait() + 'حصة الفيديو المجانية خلصت من الشبكة دي دلوقتي. الفيديو تقيل والخدمات المجانية بتدي كام فيديو لكل شبكة وبترجع تتجدد بعد فترة (غالبًا ساعات). لو شبكتك مشتركة مع ناس كتير (واي فاي عام أو بيانات موبايل) الحصة بتخلص أسرع — جرب شبكة تانية أو استنى شوية واضغط "إعادة المحاولة". الصور شغالة دايمًا.';
+        return 'خدمات الفيديو المجانية مزنوقة دلوقتي. جرب "إعادة المحاولة" بعد دقيقة، أو روح تبويب "الخدمات" واضغط "تجربة توليد حقيقية" عشان تشوف أنهي خدمة فاضية من جهازك دلوقتي.';
+    }
+
+    function chatErrorText(err) {
+        var status = err && err.status;
+        if (status === 402 || status === 429) return 'الخدمة المجانية مشغولة دلوقتي: بتسمح بعدد محدود من الرسائل في الدقيقة لكل شبكة. استنى نص دقيقة واضغط "إعادة الإرسال".';
+        if (status === 413) return 'الرسالة طويلة أوي على الخدمة. اختصرها شوية وجرب تاني.';
+        if (isNetworkError(err)) return 'مفيش اتصال بخدمة الدردشة من الشبكة اللي انت عليها. جرب واي فاي، أو روح لتبويب "الخدمات" واختبر الاتصال.';
+        return 'تعذر إرسال الرسالة. اضغط "إعادة الإرسال".';
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* chat                                                               */
+    /* ---------------------------------------------------------------- */
+
+    var SYSTEM_PROMPT =
+        'أنت مساعد ذكاء اصطناعي اسمه "خيال" داخل موقع عربي. بتتكلم مصري بسيط وودود. إجاباتك واضحة ومفيدة ومختصرة ما لم يطلب المستخدم تفصيلاً. لو المستخدم طلب صورة أو فيديو، قول له يستخدم تبويب التوليد. لا تذكر أبداً أسماء شركات أو أدوات أو منصات تقنية؛ أنت "خيال" فقط.';
+
+    function chatPost(history, system) {
+        var ctrl = new AbortController();
+        var timer = window.setTimeout(function () {
+            ctrl.abort();
+        }, 60000);
+        return fetch(POLL_TXT + '/openai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: 'openai',
+                messages: [{ role: 'system', content: system || SYSTEM_PROMPT }].concat(
+                    history.map(function (m) {
+                        return { role: m.role, content: m.content };
+                    }),
+                ),
+            }),
+            signal: ctrl.signal,
+        })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.json();
+            })
+            .then(function (data) {
+                var reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+                if (!reply || !reply.trim()) throw new Error('empty-reply');
+                window.clearTimeout(timer);
+                return reply.trim();
+            })
+            .catch(function (err) {
+                window.clearTimeout(timer);
+                throw err;
+            });
+    }
+
+    function chatGet(history) {
+        var recent = history.slice(-8);
+        var lines = recent.map(function (m) {
+            return (m.role === 'user' ? 'المستخدم' : 'خيال') + ': ' + m.content;
+        });
+        lines.push('خيال:');
+        var url =
+            POLL_TXT +
+            '/' +
+            encodeURIComponent(lines.join('\n')) +
+            '?model=openai&system=' +
+            encodeURIComponent(SYSTEM_PROMPT);
+        var ctrl = new AbortController();
+        var timer = window.setTimeout(function () {
+            ctrl.abort();
+        }, 60000);
+        return fetch(url, { signal: ctrl.signal })
+            .then(function (res) {
+                if (!res.ok) throw httpError(res.status, res);
+                return res.text();
+            })
+            .then(function (text) {
+                window.clearTimeout(timer);
+                var out = text.trim();
+                if (!out) throw new Error('empty-reply');
+                if (out.length < 300 && /(402|payment required|rate limit|too many requests)/i.test(out)) {
+                    var e = new Error('limited');
+                    e.status = 402;
+                    throw e;
+                }
+                return out;
+            })
+            .catch(function (err) {
+                window.clearTimeout(timer);
+                throw err;
+            });
+    }
+
+    function askAI(history, onNote) {
+        var plan = [
+            { kind: 'post', wait: 0 },
+            { kind: 'post', wait: 2500 },
+            { kind: 'get', wait: 5000 },
+            { kind: 'get', wait: 9000 },
+            { kind: 'post', wait: 16000 },
+        ];
+        var lastErr = null;
+        var i = 0;
+        function step() {
+            if (i >= plan.length) return Promise.reject(lastErr || new Error('failed'));
+            var item = plan[i];
+            i += 1;
+            if (item.wait) onNote('الخدمة مزنوقة… محاولة تانية');
+            else onNote('بيكتب…');
+            return sleep(item.wait)
+                .then(function () {
+                    return item.kind === 'post' ? chatPost(history) : chatGet(history);
+                })
+                .catch(function (err) {
+                    lastErr = err;
+                    if (err && err.status === 413) throw err;
+                    var retryAfter = parseFloat((err && err.retryAfter) || '0');
+                    if (retryAfter > 0 && retryAfter <= 25 && (err.status === 402 || err.status === 429)) {
+                        onNote('الخدمة طلبت استنى ' + arNum(Math.round(retryAfter)) + 'ث…');
+                        return sleep(retryAfter * 1000).then(step);
+                    }
+                    return step();
+                });
+        }
+        return step();
+    }
+
+    /* prompt enhancement through the chat service */
+    function enhancePrompt(text) {
+        var ask =
+            'حسّن وصف الصورة ده بالعربي: خليه أغنى بالتفاصيل البصرية (الإضاءة، الكاميرا، الجو، الخامات) وخليه سطر واحد بس، من غير أي شرح أو مقدمات. الوصف: ' +
+            text;
+        return chatPost([{ role: 'user', content: ask }]).then(function (out) {
+            return out.replace(/^["'«»\s]+|["'«»\s]+$/g, '').split('\n')[0].trim();
+        });
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* UI                                                                 */
+    /* ---------------------------------------------------------------- */
+
+    var STYLES = [
+        { id: 'cinematic', label: 'سينمائي', suffix: ', cinematic lighting, dramatic film still, anamorphic lens' },
+        { id: 'realistic', label: 'واقعي', suffix: ', ultra realistic photograph, natural light, sharp detail, 8k' },
+        { id: 'anime', label: 'أنمي', suffix: ', anime style, vibrant colors, studio quality illustration' },
+        { id: 'fantasy', label: 'فانتازيا', suffix: ', epic fantasy digital painting, ethereal, magical glow' },
+        { id: 'oil', label: 'زيتي', suffix: ', classical oil painting, textured brush strokes' },
+        { id: '3d', label: 'ثلاثي الأبعاد', suffix: ', stylized 3d render, soft studio lighting, octane render' },
+        { id: 'none', label: 'حر', suffix: '' },
+    ];
+
+    var IMG_SIZES = [
+        { id: 'square', label: 'مربع', w: 1024, h: 1024 },
+        { id: 'portrait', label: 'طولي', w: 832, h: 1216 },
+        { id: 'wide', label: 'عرضي', w: 1216, h: 832 },
+        { id: 'cinema', label: 'سينمائي', w: 1216, h: 688 },
+    ];
+
+    var IMG_IDEAS = [
+        'مسجد قديم عند الغروب بإضاءة ذهبية',
+        'رائد فضاء يتأمل مجرة بنفسجية',
+        'قطة لطيفة تشرب الشاي في مقهى باريسي',
+        'مدينة عربية مستقبلية تحت النجوم',
+        'تنين صغير نايم على كومة ذهب',
+        'بورتريه طولي لفرعون بأسلوب سينمائي',
+    ];
+
+    var VID_IDEAS = [
+        'قطة بتجري في حقل قمح والشمس بتغيب',
+        'موجة بتتكسر على صخور سوداء ببطء',
+        'مدينة عربية قديمة والكاميرا بتلف حوالين المأذنة',
+        'كوباية شاي والبخار بيطلع منها في ضوء ناعم',
+        'سيارة كلاسيكية ماشية في صحراء وقت الغروب',
+    ];
+
+    var CHAT_IDEAS = ['اكتبلي قصيدة قصيرة عن القمر', 'اشرحلي الثقب الأسود ببساطة', 'عطيني فكرة مشروع صغير', 'قولي نكتة'];
+
+    function el(tag, cls, html) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (html !== undefined) node.innerHTML = html;
+        return node;
+    }
+
+    function chips(container, items, activeId, onPick, extraClass) {
+        container.innerHTML = '';
+        items.forEach(function (item) {
+            var b = el('button', 'kx-chip' + (extraClass ? ' ' + extraClass : '') + (item.id === activeId ? ' is-active' : ''));
+            b.type = 'button';
+            b.textContent = item.label;
+            b.addEventListener('click', function () {
+                onPick(item.id);
+            });
+            container.appendChild(b);
+        });
+    }
+
+    function mount(root, options) {
+        var opts = options || {};
+        var store = (function () {
+            try {
+                var probe = '__kx_probe__';
+                window.localStorage.setItem(probe, '1');
+                window.localStorage.removeItem(probe);
+                return window.localStorage;
+            } catch (e) {
+                return null;
+            }
+        })();
+
+        function load(key, fallback) {
+            if (!store) return fallback;
+            try {
+                var raw = store.getItem('khayal.' + key);
+                return raw === null ? fallback : JSON.parse(raw);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function save(key, value) {
+            if (!store) return;
+            try {
+                store.setItem('khayal.' + key, JSON.stringify(value));
+            } catch (e) {
+                /* storage full or blocked */
+            }
+        }
+
+        /* Tries a real download first, then a new tab, then the fullscreen
+         * viewer with a long-press hint. Always ends with a path that works. */
+        function saveBlob(blob, filename, item) {
+            if (opts.sandbox) {
+                /* the hosted viewer blocks blob downloads and blob tabs: show the lightbox save path */
+                openFull(item, true);
+                return 'overlay';
+            }
+            var ok = false;
+            try {
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.target = '_blank';
+                a.rel = 'noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 60000);
+                ok = true;
+            } catch (e) {
+                ok = false;
+            }
+            if (ok) return 'download';
+            openFull(item, true);
+            return 'overlay';
+        }
+
+        var imgCount = IMAGE_PROVIDERS.length;
+        var vidCount = VIDEO_PROVIDERS.length;
+
+        root.innerHTML =
+            '<div class="kx-shell-scroll"><div class="kx-app" dir="rtl">' +
+            '  <div class="kx-aurora" aria-hidden="true"><span></span><span></span><span></span></div>' +
+            '  <header class="kx-hero">' +
+            '    <div class="kx-brand">' +
+            '      <span class="kx-mark" aria-hidden="true">خ</span>' +
+            '      <div class="kx-brand-text">' +
+            '        <h1 class="kx-logo">خيال</h1>' +
+            '        <p class="kx-tagline">استوديو ذكاء اصطناعي · صور وفيديو بصوت · بأدق تنفيذ لوصفك</p>' +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="kx-hero-pills">' +
+            '      <span class="kx-pill"><span class="kx-ic">' + ICONS.bolt + '</span> ' + arNum(imgCount + vidCount) + ' خدمة توليد ورا بعض</span>' +
+            '      <span class="kx-pill kx-pill-sound"><span class="kx-ic">' + ICONS.sound + '</span> فيديو بصوت وتعليق مصري</span>' +
+            '      <span class="kx-pill"><span class="kx-ic">' + ICONS.layers + '</span> <b data-model-count>أكتر من ١٧٠</b> موديل صور</span>' +
+            '      <span class="kx-pill kx-pill-gold"><span class="kx-ic">' + ICONS.brain + '</span> وصف ذكي بينفذ تعليماتك بدقة</span>' +
+            '    </div>' +
+            '    <div class="kx-strip" data-strip></div>' +
+            '  </header>' +
+            '  <nav class="kx-tabs" aria-label="الأقسام">' +
+            '    <button type="button" class="kx-tab is-active" data-tab="image"><span class="kx-ic">' + ICONS.image + '</span> صور</button>' +
+            '    <button type="button" class="kx-tab" data-tab="video"><span class="kx-ic">' + ICONS.film + '</span> فيديو</button>' +
+            '    <button type="button" class="kx-tab" data-tab="services"><span class="kx-ic">' + ICONS.grid + '</span> الخدمات</button>' +
+            '    <button type="button" class="kx-tab" data-tab="chat"><span class="kx-ic">' + ICONS.chat + '</span> دردشة</button>' +
+            '  </nav>' +
+            '  <main class="kx-main">' +
+            '    <section class="kx-panel" data-panel="image">' +
+            '      <div class="kx-field">' +
+            '        <div class="kx-label-row"><label class="kx-label" for="kx-img-prompt">اوصف اللي في خيالك بالتفصيل</label>' +
+            '          <button type="button" class="kx-mini" data-act="enhance"><span class="kx-ic">' + ICONS.spark + '</span> حسّن الوصف</button></div>' +
+            '        <textarea id="kx-img-prompt" class="kx-textarea" rows="3" placeholder="مثلاً: حصان أبيض بيجري على شاطئ وقت الغروب والموج بيرش على رجليه…"></textarea>' +
+            '        <div class="kx-smart-row">' +
+            '          <button type="button" class="kx-smart is-active" data-act="smart-toggle"><span class="kx-ic">' + ICONS.brain + '</span> الوصف الذكي شغال</button>' +
+            '          <button type="button" class="kx-mini kx-review-toggle" data-act="review-toggle">راجع الوصف قبل التوليد</button>' +
+            '          <span class="kx-smart-note" data-hint-note></span>' +
+            '        </div>' +
+            '      </div>' +
+            '      <div class="kx-field"><span class="kx-label">النمط</span><div class="kx-chips" data-chips="style"></div></div>' +
+            '      <div class="kx-field"><span class="kx-label">المقاس</span><div class="kx-chips" data-chips="size"></div></div>' +
+            '      <div class="kx-field"><span class="kx-label">الوضع</span><div class="kx-chips" data-chips="quality"></div></div>' +
+            '      <div class="kx-field"><span class="kx-label">الموديل</span><div class="kx-chips kx-chips-scroll" data-chips="imgmodel"></div>' +
+            '        <div class="kx-horde-pick" data-horde-pick hidden>' +
+            '          <input type="text" class="kx-input" data-horde-search placeholder="دوّر على موديل…" />' +
+            '          <select class="kx-select" data-horde-select size="1"></select>' +
+            '        </div>' +
+            '      </div>' +
+            '      <div class="kx-field"><span class="kx-label">عدد الصور</span><div class="kx-chips" data-chips="count"></div></div>' +
+            '      <div class="kx-field">' +
+            '        <div class="kx-label-row"><span class="kx-label">ممنوعات (اختياري)</span>' +
+            '        <button type="button" class="kx-mini" data-act="neg-toggle">إضافة</button></div>' +
+            '        <input type="text" class="kx-input" data-neg-input hidden placeholder="حاجات متعايزهاش في الصورة، مثلاً: نصوص، وجوه مشوهة…" />' +
+            '      </div>' +
+            '      <div class="kx-field"><span class="kx-label">أفكار سريعة</span><div class="kx-chips kx-chips-ideas" data-chips="ideas"></div></div>' +
+            '      <button type="button" class="kx-generate" data-act="gen-image"><span class="kx-gen-icon">' + ICONS.spark + '</span> ولّد الصورة</button>' +
+            '      <p class="kx-chain-note">' + arNum(imgCount) + ' خدمة صور ورا بعض. لو واحدة زحمت أو حصتها خلصت، اللي بعدها تكمل لوحدها من غير ما تحس.</p>' +
+            '      <div class="kx-review" data-review="image" hidden></div>' +
+            '      <div class="kx-stage" data-stage="image" hidden>' +
+            '        <div class="kx-stage-top"><span class="kx-spinner"></span><span class="kx-stage-text">بنبدأ…</span><span class="kx-stage-time">٠ث</span></div>' +
+            '        <div class="kx-bar"><i></i></div>' +
+            '        <ul class="kx-log"></ul>' +
+            '      </div>' +
+            '      <div class="kx-error" data-error="image" hidden><p></p><button type="button" class="kx-btn" data-act="retry-image">إعادة المحاولة</button></div>' +
+            '      <div class="kx-result" data-result="image" hidden></div>' +
+            '      <div class="kx-field" data-history="image" hidden><span class="kx-label">آخر أعمالك</span><div class="kx-history"></div></div>' +
+            '    </section>' +
+            '    <section class="kx-panel" data-panel="video" hidden>' +
+            '      <div class="kx-field">' +
+            '        <div class="kx-label-row"><label class="kx-label" for="kx-vid-prompt">اوصف الفيديو اللي عايزه بالتفصيل</label>' +
+            '          <button type="button" class="kx-mini" data-act="enhance-video"><span class="kx-ic">' + ICONS.spark + '</span> حسّن الوصف</button></div>' +
+            '        <textarea id="kx-vid-prompt" class="kx-textarea" rows="3" placeholder="مثلاً: قطة بتجري في حقل قمح والشمس بتغيب، الكاميرا بتتحرك ببطء، تصوير سينمائي…"></textarea>' +
+            '        <div class="kx-smart-row">' +
+            '          <button type="button" class="kx-smart is-active" data-act="smart-toggle-video"><span class="kx-ic">' + ICONS.brain + '</span> الوصف الذكي شغال</button>' +
+            '          <button type="button" class="kx-mini kx-review-toggle" data-act="review-toggle">راجع الوصف قبل التوليد</button>' +
+            '          <span class="kx-smart-note" data-hint-note-video></span>' +
+            '        </div>' +
+            '      </div>' +
+            '      <div class="kx-field"><span class="kx-label">الشكل</span><div class="kx-chips" data-chips="aspect"></div></div>' +
+            '      <div class="kx-field"><span class="kx-label">مدة الفيديو</span><div class="kx-chips" data-chips="duration"></div></div>' +
+            '      <div class="kx-field"><span class="kx-label">الصوت</span><div class="kx-chips" data-chips="vidsound"></div><p class="kx-hint" data-vidsound-note></p></div>' +
+            '      <div class="kx-field"><span class="kx-label">الخدمة</span><div class="kx-chips" data-chips="vidmodel"></div></div>' +
+            '      <div class="kx-field"><span class="kx-label">أفكار سريعة</span><div class="kx-chips kx-chips-ideas" data-chips="vidideas"></div></div>' +
+            '      <button type="button" class="kx-generate kx-generate-video" data-act="gen-video"><span class="kx-gen-icon">' + ICONS.film + '</span> ولّد الفيديو</button>' +
+            '      <p class="kx-chain-note">' + arNum(vidCount) + ' خدمات فيديو ورا بعض. الفيديو المجاني بياخد من دقيقة لخمس دقايق، فاستنى والعداد شغال.</p>' +
+            '      <div class="kx-review" data-review="video" hidden></div>' +
+            '      <div class="kx-stage" data-stage="video" hidden>' +
+            '        <div class="kx-stage-top"><span class="kx-spinner"></span><span class="kx-stage-text">بنبدأ…</span><span class="kx-stage-time">٠ث</span></div>' +
+            '        <div class="kx-bar"><i></i></div>' +
+            '        <ul class="kx-log"></ul>' +
+            '      </div>' +
+            '      <div class="kx-error" data-error="video" hidden><p></p><button type="button" class="kx-btn" data-act="retry-video">إعادة المحاولة</button></div>' +
+            '      <div class="kx-result" data-result="video" hidden></div>' +
+            '      <div class="kx-field" data-history="video" hidden><span class="kx-label">آخر الفيديوهات</span><div class="kx-history"></div></div>' +
+            '    </section>' +
+            '    <section class="kx-panel" data-panel="services" hidden>' +
+            '      <div class="kx-svc-head">' +
+            '        <h2 class="kx-svc-title">الخدمات والموديلات</h2>' +
+            '        <p class="kx-svc-sub">كل خدمة بتتفحص لايف من جهازك. الأخضر يعني الخدمة واصلة. وزرار "تجربة توليد حقيقية" بيجرب توليد صورة من كل خدمة صور وفيديو ٢ ثانية من كل خدمة فيديو (الخدمات المجانية ساعات حصتها بتخلص).</p>' +
+            '        <div class="kx-svc-actions">' +
+            '          <button type="button" class="kx-btn kx-btn-primary" data-act="probe-all"><span class="kx-ic">' + ICONS.search + '</span> فحص سريع للكل</button>' +
+            '          <button type="button" class="kx-btn" data-act="deep-test"><span class="kx-ic">' + ICONS.bolt + '</span> تجربة توليد حقيقية</button>' +
+            '        </div>' +
+            '      </div>' +
+            '      <div class="kx-svc-grid" data-svc-grid></div>' +
+            '      <p class="kx-hint">الخدمات المجانية ليها حصة يومية لكل شبكة: لو خدمة طلعت حمرا، خيال بيستخدم غيرها لوحده، وبتفتح تاني لوحدها بعد ما الحصة ترجع.</p>' +
+            '      <div class="kx-catalog">' +
+            '        <h3 class="kx-catalog-title">مكتبة موديلات المجتمع <b data-model-count2>…</b></h3>' +
+            '        <p class="kx-svc-sub">دي موديلات حقيقية شغالة على خدمة "مكتبة المجتمع". اختار أي واحد منها في تبويب الصور من قائمة الموديل.</p>' +
+            '        <input type="text" class="kx-input" data-catalog-search placeholder="دوّر في الموديلات…" />' +
+            '        <div class="kx-catalog-list" data-catalog-list><p class="kx-hint">بنحمّل الموديلات…</p></div>' +
+            '      </div>' +
+            '    </section>' +
+            '    <section class="kx-panel kx-chat" data-panel="chat" hidden>' +
+            '      <div class="kx-chat-list"></div>' +
+            '      <div class="kx-chips kx-chips-ideas kx-chat-ideas"></div>' +
+            '      <div class="kx-chat-input">' +
+            '        <textarea class="kx-textarea kx-chat-textarea" rows="1" placeholder="اكتب رسالتك…"></textarea>' +
+            '        <button type="button" class="kx-send" aria-label="إرسال">➤</button>' +
+            '      </div>' +
+            '      <button type="button" class="kx-clear" hidden>مسح المحادثة</button>' +
+            '    </section>' +
+            '  </main>' +
+            '  <footer class="kx-footer">' +
+            '    <p class="kx-foot-brand">خيال · إبداع بلا حدود</p>' +
+            '    <p class="kx-foot-note">الصور والفيديوهات بتتولد لحظيًا عبر ' + arNum(imgCount + vidCount) + ' خدمة ذكاء اصطناعي مجانية بتدعم بعض، وممكن تبطأ وقت الذروة.</p>' +
+            '  </footer>' +
+            '  <div class="kx-lightbox" data-lightbox hidden>' +
+            '    <button type="button" class="kx-lb-close" data-act="lb-close" aria-label="قفل">' + ICONS.close + '</button>' +
+            '    <div class="kx-lb-body" data-lb-body></div>' +
+            '    <div class="kx-lb-bar">' +
+            '      <button type="button" class="kx-btn kx-btn-primary" data-act="lb-save"><span class="kx-ic">' + ICONS.download + '</span> حفظ على الجهاز</button>' +
+            '      <p class="kx-lb-hint">دوس مطولًا على الصورة أو الفيديو واختار "حفظ" من القايمة، وهينزل على جهازك على طول.</p>' +
+            '    </div>' +
+            '  </div>' +
+            '</div></div>';
+
+        var q = function (sel) {
+            return root.querySelector(sel);
+        };
+        var qa = function (sel) {
+            return Array.prototype.slice.call(root.querySelectorAll(sel));
+        };
+
+        /* ---------------- lightbox ---------------- */
+        var lightbox = q('[data-lightbox]');
+        var lbBody = q('[data-lb-body]');
+        var lbItem = null;
+
+        function openFull(item, saveHint) {
+            lbItem = item;
+            lightbox.hidden = false;
+            lbBody.innerHTML = '';
+            if (item.kind === 'video') {
+                lbBody.innerHTML = '<video controls playsinline autoplay loop src="' + item.src + '"></video>';
+            } else {
+                lbBody.innerHTML = '<img alt="" src="' + item.src + '" />';
+            }
+            var saveBtn = q('[data-act="lb-save"]');
+            if (opts.sandbox) {
+                saveBtn.hidden = true;
+            } else {
+                saveBtn.hidden = false;
+                saveBtn.innerHTML = '<span class="kx-ic">' + ICONS.download + '</span> حفظ على الجهاز';
+            }
+        }
+        q('[data-act="lb-close"]').addEventListener('click', function () {
+            lightbox.hidden = true;
+            lbBody.innerHTML = '';
+        });
+        q('[data-act="lb-save"]').addEventListener('click', function () {
+            if (!lbItem) return;
+            var ext = lbItem.kind === 'video' ? vext(lbItem.blob) : '.webp';
+            saveBlob(lbItem.blob, 'khayal-' + Date.now() + ext, lbItem);
+        });
+
+        /* ---------------- tabs ---------------- */
+        var tab = load('tab', 'image');
+        function setTab(next) {
+            tab = next;
+            save('tab', next);
+            qa('.kx-tab').forEach(function (b) {
+                b.classList.toggle('is-active', b.getAttribute('data-tab') === next);
+            });
+            qa('[data-panel]').forEach(function (p) {
+                p.hidden = p.getAttribute('data-panel') !== next;
+            });
+        }
+        qa('.kx-tab').forEach(function (b) {
+            b.addEventListener('click', function () {
+                setTab(b.getAttribute('data-tab'));
+            });
+        });
+        setTab(tab);
+
+        /* ---------------- service status ---------------- */
+        var svcState = {};
+
+        function probeService(svc) {
+            var ctrl = new AbortController();
+            var timer = window.setTimeout(function () {
+                ctrl.abort();
+            }, 12000);
+            var started = Date.now();
+            return fetch(svc.probe, { signal: ctrl.signal, cache: 'no-store' })
+                .then(function (res) {
+                    window.clearTimeout(timer);
+                    if (!res.ok && res.status !== 405) throw httpError(res.status, res);
+                    return { ok: true, ms: Date.now() - started };
+                })
+                .catch(function () {
+                    window.clearTimeout(timer);
+                    return { ok: false, ms: 0 };
+                });
+        }
+
+        function dotClass(key) {
+            var st = svcState[key];
+            if (!st) return 'is-idle';
+            return st.ok ? 'is-ok' : 'is-bad';
+        }
+
+        function renderStrip() {
+            var strip = q('[data-strip]');
+            strip.innerHTML = '';
+            IMAGE_PROVIDERS.concat(VIDEO_PROVIDERS).forEach(function (svc) {
+                var s = el('span', 'kx-dot ' + dotClass(svc.key));
+                s.title = svc.name;
+                s.innerHTML = '<i></i>' + svc.name;
+                strip.appendChild(s);
+            });
+        }
+        renderStrip();
+
+        function probeAll(writeGrid) {
+            var all = IMAGE_PROVIDERS.concat(VIDEO_PROVIDERS).concat(SOUND_SERVICES).concat([
+                { key: 'chat', name: 'الدردشة والوصف الذكي', probe: POLL_TXT + '/models' },
+            ]);
+            return all.reduce(function (chain, svc) {
+                return chain.then(function () {
+                    svcState[svc.key] = { pending: true };
+                    if (writeGrid) renderSvcGrid();
+                    return probeService(svc).then(function (r) {
+                        svcState[svc.key] = r;
+                        renderStrip();
+                        if (writeGrid) renderSvcGrid();
+                    });
+                });
+            }, Promise.resolve());
+        }
+
+        /* ---------------- services tab ---------------- */
+        function renderSvcGrid() {
+            var grid = q('[data-svc-grid]');
+            grid.innerHTML = '';
+            var groups = [
+                { label: 'خدمات الصور', list: IMAGE_PROVIDERS },
+                { label: 'خدمات الفيديو', list: VIDEO_PROVIDERS },
+                { label: 'الصوت', list: SOUND_SERVICES },
+                { label: 'النصوص', list: [{ key: 'chat', name: 'الدردشة والوصف الذكي', probe: POLL_TXT + '/models' }] },
+            ];
+            groups.forEach(function (g) {
+                var head = el('p', 'kx-svc-group', g.label);
+                grid.appendChild(head);
+                g.list.forEach(function (svc) {
+                    var st = svcState[svc.key];
+                    var card = el('div', 'kx-svc-card');
+                    var status = !st ? 'لسه متفحصتش' : st.pending ? 'بيفحص…' : st.ok ? 'واصلة ✓' : 'مش واصلة ✗';
+                    var cls = !st ? 'is-idle' : st.pending ? 'is-idle' : st.ok ? 'is-ok' : 'is-bad';
+                    card.innerHTML =
+                        '<span class="kx-dot ' + cls + '"><i></i></span>' +
+                        '<span class="kx-svc-name">' + svc.name + '</span>' +
+                        '<span class="kx-svc-status" data-svc-status="' + svc.key + '">' + status + (st && st.ok && st.ms ? ' · ' + arNum(Math.round(st.ms / 100) / 10) + 'ث' : '') + '</span>';
+                    grid.appendChild(card);
+                });
+            });
+        }
+        renderSvcGrid();
+
+        q('[data-act="probe-all"]').addEventListener('click', function () {
+            var btn = q('[data-act="probe-all"]');
+            btn.disabled = true;
+            probeAll(true).then(function () {
+                btn.disabled = false;
+            });
+        });
+
+        /* Real generation deep test: one small image through every image provider,
+         * then one tiny 2s video through every video provider. */
+        var deepRunning = false;
+        q('[data-act="deep-test"]').addEventListener('click', function () {
+            if (deepRunning) return;
+            deepRunning = true;
+            var btn = q('[data-act="deep-test"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="kx-spinner"></span> بنجرب توليد حقيقي…';
+            var results = [];
+            var order = FAST_ORDER.slice();
+            order.reduce(function (chain, key) {
+                return chain.then(function () {
+                    var svc = IMAGE_PROVIDERS.filter(function (p) {
+                        return p.key === key;
+                    })[0];
+                    if (!svc) return;
+                    var started = Date.now();
+                    return svc
+                        .run({
+                            text: 'a red apple on a wooden table, studio photo',
+                            w: 512,
+                            h: 512,
+                            quality: 'fast',
+                            seed: null,
+                            neg: '',
+                            model: null,
+                            cancelled: function () {
+                                return false;
+                            },
+                            onTick: function () {},
+                            onQueue: function () {},
+                        })
+                        .then(function (blob) {
+                            results.push({ key: key, ok: true, secs: Math.round((Date.now() - started) / 1000), bytes: blob.size });
+                        })
+                        .catch(function (err) {
+                            results.push({ key: key, ok: false, secs: Math.round((Date.now() - started) / 1000), status: (err && err.status) || 0 });
+                        });
+                });
+            }, Promise.resolve())
+                .then(function () {
+                    return VIDEO_PROVIDERS.filter(function (p) {
+                        return !p.hasAudio;
+                    }).reduce(function (chain, svc) {
+                        return chain.then(function () {
+                            var started = Date.now();
+                            return svc
+                                .run({
+                                    text: 'a red apple spinning slowly on a wooden table, studio light',
+                                    aspect: VIDEO_ASPECTS[0],
+                                    duration: 2,
+                                    quality: 'fast',
+                                    seed: null,
+                                    cancelled: function () {
+                                        return false;
+                                    },
+                                    onTick: function () {},
+                                })
+                                .then(function (blob) {
+                                    results.push({ key: 'vid:' + svc.key, ok: true, secs: Math.round((Date.now() - started) / 1000), bytes: blob.size });
+                                })
+                                .catch(function (err) {
+                                    results.push({ key: 'vid:' + svc.key, ok: false, secs: Math.round((Date.now() - started) / 1000), status: (err && err.status) || 0 });
+                                });
+                        });
+                    }, Promise.resolve());
+                })
+                .then(function () {
+                window.__khayalDeepResults = results;
+                var okCount = results.filter(function (r) {
+                    return r.ok;
+                }).length;
+                var box = el('div', 'kx-deep-out');
+                box.innerHTML =
+                    '<p class="kx-deep-title">نتيجة التجربة الحقيقية: ' + arNum(okCount) + ' من ' + arNum(results.length) + ' خدمة ولّدت فعلًا دلوقتي (صور + فيديو)</p>' +
+                    results
+                        .map(function (r) {
+                            var isVid = String(r.key).indexOf('vid:') === 0;
+                            var svc = (isVid ? VIDEO_PROVIDERS : IMAGE_PROVIDERS).filter(function (p) {
+                                return p.key === (isVid ? String(r.key).slice(4) : r.key);
+                            })[0];
+                            return (
+                                '<p class="kx-deep-row ' + (r.ok ? 'is-ok' : 'is-bad') + '">' +
+                                (r.ok ? '✓' : '✗') + ' ' + (svc ? svc.name : r.key) + (isVid ? ' (فيديو)' : '') +
+                                (r.ok ? ' · ' + arNum(r.secs) + 'ث' : ' · مش متاحة دلوقتي') +
+                                '</p>'
+                            );
+                        })
+                        .join('');
+                var old = q('.kx-deep-out');
+                if (old) old.remove();
+                q('[data-svc-grid]').appendChild(box);
+                btn.disabled = false;
+                btn.innerHTML = '<span class="kx-ic">' + ICONS.bolt + '</span> تجربة توليد حقيقية';
+                deepRunning = false;
+            });
+        });
+
+        /* ---------------- community model catalog ---------------- */
+        var hordeModels = [];
+
+        function modelByJobs() {
+            return hordeModels.slice().sort(function (a, b) {
+                return (b.jobs || 0) - (a.jobs || 0);
+            });
+        }
+
+        function renderCatalog(filter) {
+            var list = q('[data-catalog-list]');
+            var f = (filter || '').toLowerCase();
+            var rows = modelByJobs().filter(function (m) {
+                return !f || m.name.toLowerCase().indexOf(f) !== -1;
+            });
+            if (!rows.length) {
+                list.innerHTML = '<p class="kx-hint">مفيش موديل بالاسم ده.</p>';
+                return;
+            }
+            list.innerHTML = rows
+                .slice(0, 60)
+                .map(function (m) {
+                    return '<span class="kx-model-tag">' + m.name + '</span>';
+                })
+                .join('');
+            if (rows.length > 60) list.innerHTML += '<p class="kx-hint">وغيرهم كتير — دوّر بالاسم عشان توصل للي عايزه.</p>';
+        }
+
+        function fillHordeSelect(filter) {
+            var sel = q('[data-horde-select]');
+            var f = (filter || '').toLowerCase();
+            var rows = modelByJobs().filter(function (m) {
+                return !f || m.name.toLowerCase().indexOf(f) !== -1;
+            });
+            sel.innerHTML =
+                '<option value="">أي موديل (الخدمة تختار الأنسب)</option>' +
+                rows
+                    .map(function (m) {
+                        return '<option value="' + m.name.replace(/"/g, '') + '">' + m.name + '</option>';
+                    })
+                    .join('');
+        }
+
+        fetch(HORDE + '/status/models?type=image')
+            .then(function (res) {
+                return res.ok ? res.json() : [];
+            })
+            .then(function (models) {
+                if (Array.isArray(models)) hordeModels = models;
+                var n = hordeModels.length;
+                if (n > 0) {
+                    q('[data-model-count]').textContent = arNum(n) + '+';
+                    q('[data-model-count2]').textContent = '(' + arNum(n) + ' موديل)';
+                }
+                renderCatalog('');
+                fillHordeSelect('');
+            })
+            .catch(function () {
+                q('[data-catalog-list]').innerHTML = '<p class="kx-hint">مش قادرين نوصل لمكتبة الموديلات من الشبكة دي دلوقتي.</p>';
+            });
+
+        q('[data-catalog-search]').addEventListener('input', function () {
+            renderCatalog(this.value);
+        });
+        q('[data-horde-search]').addEventListener('input', function () {
+            fillHordeSelect(this.value);
+        });
+
+        /* ---------------- image studio ---------------- */
+        var img = {
+            prompt: q('#kx-img-prompt'),
+            style: load('style', 'cinematic'),
+            size: load('size', 'square'),
+            quality: load('quality', 'quality'),
+            model: load('imgModel', 'auto'),
+            count: load('imgCount', 1),
+            smart: load('smart', true),
+            busy: false,
+            cancelled: false,
+            current: null,
+            history: [],
+        };
+        img.prompt.value = load('imgPrompt', '');
+
+        var qualityChips = [
+            { id: 'quality', label: 'أعلى دقة' },
+            { id: 'fast', label: 'أسرع' },
+        ];
+        var countChips = [
+            { id: 1, label: 'صورة' },
+            { id: 2, label: 'صورتين' },
+            { id: 4, label: '٤ صور' },
+        ];
+
+        function imgModelChips() {
+            var list = [{ id: 'auto', label: 'تلقائي · أذكى اختيار' }];
+            IMAGE_PROVIDERS.forEach(function (p) {
+                list.push({ id: p.key, label: p.name });
+            });
+            return list;
+        }
+
+        function renderImageChips() {
+            chips(q('[data-chips="style"]'), STYLES, img.style, function (id) {
+                img.style = id;
+                save('style', id);
+                renderImageChips();
+            });
+            chips(q('[data-chips="size"]'), IMG_SIZES, img.size, function (id) {
+                img.size = id;
+                save('size', id);
+                renderImageChips();
+            });
+            chips(q('[data-chips="quality"]'), qualityChips, img.quality, function (id) {
+                img.quality = id;
+                save('quality', id);
+                renderImageChips();
+            });
+            chips(q('[data-chips="imgmodel"]'), imgModelChips(), img.model, function (id) {
+                img.model = id;
+                save('imgModel', id);
+                q('[data-horde-pick]').hidden = id !== 'horde';
+                renderImageChips();
+            });
+            chips(q('[data-chips="count"]'), countChips, img.count, function (id) {
+                img.count = id;
+                save('imgCount', id);
+                renderImageChips();
+            });
+            chips(q('[data-chips="ideas"]'), IMG_IDEAS.map(function (t) {
+                return { id: t, label: t };
+            }), null, function (id) {
+                img.prompt.value = id;
+                save('imgPrompt', id);
+            }, 'kx-chip-idea');
+            q('[data-horde-pick]').hidden = img.model !== 'horde';
+        }
+        renderImageChips();
+
+        q('[data-act="neg-toggle"]').addEventListener('click', function () {
+            var input = q('[data-neg-input]');
+            input.hidden = !input.hidden;
+            this.textContent = input.hidden ? 'إضافة' : 'إخفاء';
+            if (!input.hidden) input.focus();
+        });
+
+        function bindSmart(btnSel, noteSel) {
+            var btn = q(btnSel);
+            btn.addEventListener('click', function () {
+                img.smart = !img.smart;
+                save('smart', img.smart);
+                refreshSmart();
+            });
+        }
+        function refreshSmart() {
+            qa('.kx-smart').forEach(function (b) {
+                b.classList.toggle('is-active', img.smart);
+                b.innerHTML = '<span class="kx-ic">' + ICONS.brain + '</span> ' + (img.smart ? 'الوصف الذكي شغال' : 'الوصف الذكي مقفول');
+            });
+        }
+        bindSmart('[data-act="smart-toggle"]', '[data-hint-note]');
+        bindSmart('[data-act="smart-toggle-video"]', '[data-hint-note-video]');
+        refreshSmart();
+        /* ---------------- prompt review + sound panel ---------------- */
+        var review = { on: load('review', false) };
+
+        function reviewStep(which, info) {
+            if (!review.on) return Promise.resolve(info);
+            return new Promise(function (resolve, reject) {
+                var box = q('[data-review="' + which + '"]');
+                box.hidden = false;
+                box.innerHTML =
+                    '<p class="kx-review-title">ده اللي هيتنفذ بالظبط (بالإنجليزي، لأن الموديلات بتفهمه أدق). عدّل أي حاجة وبعدين كمّل:</p>' +
+                    '<textarea class="kx-textarea" rows="4" data-rv-p></textarea>' +
+                    '<input type="text" class="kx-input" data-rv-n placeholder="ممنوعات بالإنجليزي (اختياري)" />' +
+                    '<div class="kx-actions"><button type="button" class="kx-btn kx-btn-primary" data-rv-go>ولّد بالوصف ده</button>' +
+                    '<button type="button" class="kx-btn" data-rv-cancel>إلغاء</button></div>';
+                box.querySelector('[data-rv-p]').value = info.english;
+                box.querySelector('[data-rv-n]').value = info.negative || '';
+                stageEls(which).text.textContent = 'مستنيك تراجع الوصف…';
+                box.querySelector('[data-rv-go]').addEventListener('click', function () {
+                    var out = {};
+                    for (var k in info) out[k] = info[k];
+                    out.english = box.querySelector('[data-rv-p]').value.trim() || info.english;
+                    out.negative = box.querySelector('[data-rv-n]').value.trim();
+                    box.hidden = true;
+                    resolve(out);
+                });
+                box.querySelector('[data-rv-cancel]').addEventListener('click', function () {
+                    box.hidden = true;
+                    stageEls(which).box.hidden = true;
+                    reject(new Error('cancelled'));
+                });
+            });
+        }
+
+        function blobDuration(blob) {
+            return new Promise(function (resolve) {
+                var v = document.createElement('video');
+                var u = URL.createObjectURL(blob);
+                v.preload = 'metadata';
+                v.onloadedmetadata = function () {
+                    URL.revokeObjectURL(u);
+                    resolve(v.duration && isFinite(v.duration) ? v.duration : 3.5);
+                };
+                v.onerror = function () {
+                    URL.revokeObjectURL(u);
+                    resolve(3.5);
+                };
+                v.src = u;
+                window.setTimeout(function () {
+                    resolve(3.5);
+                }, 8000);
+            });
+        }
+
+        function soundPanelHtml(item) {
+            return (
+                '<div class="kx-sound">' +
+                '<div class="kx-sound-head"><span class="kx-ic">' + ICONS.sound + '</span> ضيف صوت للفيديو</div>' +
+                (item.hasSound ? '<p class="kx-hint kx-sound-has">الفيديو ده طالع بصوت من الذكاء الاصطناعي. دوس "شغّل بالصوت" فوق عشان تسمعه.</p>' : '') +
+                '<span class="kx-label">أجواء صوتية (بتشتغل على أي جهاز ومن غير حصة)</span><div class="kx-chips" data-chips="amb"></div>' +
+                '<span class="kx-label">تعليق صوتي بصوت مصري (اختياري)</span>' +
+                '<textarea class="kx-textarea" rows="2" data-vo-text placeholder="اكتب الكلام اللي عايزه يتقال في الفيديو…"></textarea>' +
+                '<div class="kx-chips" data-chips="voice"></div>' +
+                '<div class="kx-actions">' +
+                '  <button type="button" class="kx-btn kx-btn-primary" data-act="sound-mix"><span class="kx-ic">' + ICONS.sound + '</span> ركّب الصوت</button>' +
+                '  <button type="button" class="kx-btn" data-act="sound-ai"><span class="kx-ic">' + ICONS.brain + '</span> صوت ذكي من الفيديو</button>' +
+                '</div>' +
+                '<p class="kx-sound-status" data-sound-status></p>' +
+                '<p class="kx-hint">"ركّب الصوت" بيشتغل دايمًا: بيعمل أجواء حقيقية ويدمجها مع الفيديو على جهازك (بياخد وقت الفيديو نفسه). "صوت ذكي" بيخلي الذكاء الاصطناعي يألف صوت على قد اللي بيحصل في الصورة، بس بياخد من حصة الشبكة.</p>' +
+                '</div>'
+            );
+        }
+
+        function bindSoundPanel(box, parts, getCur, startAt) {
+            var panel = box.querySelector('.kx-sound');
+            if (!panel) return;
+            var status = panel.querySelector('[data-sound-status]');
+            var firstItem = parts[getCur()];
+            var amb = guessAmbience((firstItem.prompt || '') + ' ' + (firstItem.english || ''));
+            var voice = VOICES[0].id;
+            function drawChips() {
+                var ambItems = [{ id: 'none', label: 'من غير' }].concat(
+                    AMBIENCES.map(function (a) {
+                        return { id: a.id, label: a.label };
+                    }),
+                );
+                chips(panel.querySelector('[data-chips="amb"]'), ambItems, amb, function (id) {
+                    amb = id;
+                    drawChips();
+                });
+                chips(panel.querySelector('[data-chips="voice"]'), VOICES, voice, function (id) {
+                    voice = id;
+                    drawChips();
+                });
+            }
+            drawChips();
+            var busy = false;
+            function setStatus(t, tone) {
+                status.textContent = t;
+                status.className = 'kx-sound-status' + (tone ? ' is-' + tone : '');
+            }
+            function swapIn(newBlob, extra) {
+                var cur = getCur();
+                var old = parts[cur];
+                return videoDims(newBlob).then(function (dims) {
+                    var item = {
+                        kind: 'video',
+                        src: URL.createObjectURL(newBlob),
+                        blob: newBlob,
+                        baseBlob: old.baseBlob || old.blob,
+                        prompt: old.prompt,
+                        english: old.english,
+                        soundInfo: old.soundInfo,
+                        w: dims.w || old.w,
+                        h: dims.h || old.h,
+                        providerName: extra.name,
+                        providerKey: old.providerKey,
+                        secs: old.secs,
+                        hasSound: true,
+                    };
+                    parts[cur] = item;
+                    vid.current = item;
+                    vid.history = [item].concat(vid.history.filter(function (h) { return h !== old; })).slice(0, 6);
+                    renderResult('video', parts, cur);
+                    renderHistory('video');
+                });
+            }
+            panel.querySelector('[data-act="sound-mix"]').addEventListener('click', function () {
+                if (busy) return;
+                var text = panel.querySelector('[data-vo-text]').value.trim();
+                if (amb === 'none' && !text) {
+                    setStatus('اختار أجواء من فوق أو اكتب تعليق صوتي الأول.', 'bad');
+                    return;
+                }
+                busy = true;
+                var cur = getCur();
+                var base = parts[cur].baseBlob || parts[cur].blob;
+                setStatus('بنجهز الصوت…', 'run');
+                blobDuration(base)
+                    .then(function (dur) {
+                        var tracks = [];
+                        if (amb !== 'none') {
+                            tracks.push({ data: synthAmbience(amb, dur + 0.6, 22050), rate: 22050, gain: text ? 0.32 : 0.55 });
+                        }
+                        var pre = text
+                            ? (setStatus('بنسجل التعليق بصوت مصري…', 'run'),
+                              ttsVoice(text, voice).then(decodeAudioBlob).then(function (vo) {
+                                  tracks.push({ data: vo.data, rate: vo.rate, gain: 1 });
+                              }))
+                            : Promise.resolve();
+                        return pre.then(function () {
+                            setStatus('بندمج الصوت مع الفيديو… استنى ' + arNum(Math.round(dur + 1)) + ' ثواني ومتقفلش الصفحة', 'run');
+                            return mixSoundIntoVideo(base, tracks, function (p) {
+                                setStatus('بندمج الصوت… ' + arNum(Math.round(p * 100)) + '٪', 'run');
+                            });
+                        });
+                    })
+                    .then(function (blob) {
+                        return swapIn(blob, { name: parts[cur].providerName.replace(/ \+ صوت$/, '') + ' + صوت' });
+                    })
+                    .catch(function (err) {
+                        var m = String((err && err.message) || '');
+                        if (m === 'no-recorder' || m === 'no-audio-context')
+                            setStatus('متصفحك مش بيدعم دمج الصوت جوه الصفحة. افتح الصفحة في كروم أو سفاري حديث وجرب تاني.', 'bad');
+                        else if (isNetworkError(err) || (err && err.status))
+                            setStatus('خدمة التعليق الصوتي مش متاحة دلوقتي. جرّب "أجواء" بس من غير تعليق، أو حاول بعد شوية.', 'bad');
+                        else setStatus('الدمج مكملش على جهازك. جرب تاني، أو استخدم متصفح كروم.', 'bad');
+                    })
+                    .then(function () {
+                        busy = false;
+                    });
+            });
+            panel.querySelector('[data-act="sound-ai"]').addEventListener('click', function () {
+                if (busy) return;
+                busy = true;
+                var cur = getCur();
+                var base = parts[cur].baseBlob || parts[cur].blob;
+                var started = Date.now();
+                setStatus('الذكاء الاصطناعي بيألف صوت على قد الفيديو… ممكن ياخد دقيقة', 'run');
+                blobDuration(base)
+                    .then(function (dur) {
+                        var hint = parts[cur].soundInfo || parts[cur].english || parts[cur].prompt || '';
+                        return aiSound(base, hint, dur, function (secs) {
+                            setStatus('الصوت الذكي بيتولد… ' + arNum(secs) + 'ث', 'run');
+                        });
+                    })
+                    .then(function (blob) {
+                        return swapIn(blob, { name: parts[cur].providerName.replace(/ \+ صوت ذكي$/, '') + ' + صوت ذكي' });
+                    })
+                    .catch(function (err) {
+                        if (isQuotaError(err))
+                            setStatus(quotaWait() + 'حصة الصوت الذكي خلصت من شبكتك دلوقتي. استخدم "ركّب الصوت" (أجواء وتعليق) فهو بيشتغل من غير حصة.', 'bad');
+                        else setStatus('خدمة الصوت الذكي مش متاحة دلوقتي. جرّب "ركّب الصوت" أو حاول بعد شوية.', 'bad');
+                    })
+                    .then(function () {
+                        busy = false;
+                    });
+            });
+        }
+
+        qa('[data-act="review-toggle"]').forEach(function (b) {
+            function paint() {
+                qa('[data-act="review-toggle"]').forEach(function (x) {
+                    x.classList.toggle('is-active', review.on);
+                });
+            }
+            b.addEventListener('click', function () {
+                review.on = !review.on;
+                save('review', review.on);
+                paint();
+            });
+            paint();
+        });
+
+        function stageEls(which) {
+            var box = q('[data-stage="' + which + '"]');
+            return {
+                box: box,
+                text: box.querySelector('.kx-stage-text'),
+                time: box.querySelector('.kx-stage-time'),
+                bar: box.querySelector('.kx-bar i'),
+                log: box.querySelector('.kx-log'),
+            };
+        }
+
+        function startStage(which, label) {
+            var s = stageEls(which);
+            s.box.hidden = false;
+            s.text.textContent = label;
+            s.bar.style.width = '12%';
+            s.log.innerHTML = '';
+            return s;
+        }
+
+        function logLine(which, text, tone) {
+            var s = stageEls(which);
+            var li = el('li', tone ? 'is-' + tone : '', text);
+            s.log.appendChild(li);
+            s.box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+
+        function tickStart(which) {
+            var s = stageEls(which);
+            var started = Date.now();
+            return window.setInterval(function () {
+                var secs = Math.round((Date.now() - started) / 1000);
+                s.time.textContent = arNum(secs) + 'ث';
+                var pct = Math.min(92, 12 + secs * (which === 'video' ? 1.1 : 3));
+                s.bar.style.width = pct + '%';
+            }, 1000);
+        }
+
+        function stopTimer(id) {
+            if (id) window.clearInterval(id);
+        }
+
+        function renderResult(which, items, startAt) {
+            var box = q('[data-result="' + which + '"]');
+            box.hidden = false;
+            var first = items[0];
+            var multi = items.length > 1;
+            if (which === 'image') {
+                box.innerHTML =
+                    '<div class="kx-batch ' + (multi ? 'is-multi' : '') + '">' +
+                    items
+                        .map(function (item, i) {
+                            return (
+                                '<div class="kx-frame" data-frame="' + i + '"><img alt="" src="' + item.src + '" />' +
+                                '<button type="button" class="kx-frame-save" data-frame-save="' + i + '" title="حفظ"><span class="kx-ic">' + ICONS.download + '</span></button></div>'
+                            );
+                        })
+                        .join('') +
+                    '</div>' +
+                    '<p class="kx-result-prompt">' + first.prompt.replace(/</g, '&lt;') + '</p>' +
+                    '<p class="kx-badge"><span class="kx-ic">' + ICONS.bolt + '</span> ' + first.providerName + ' · ' + arNum(first.w) + '×' + arNum(first.h) + ' بكسل · ' + arNum(first.secs) + 'ث</p>' +
+                    '<div class="kx-actions">' +
+                    '  <button type="button" class="kx-btn kx-btn-primary" data-act="save-image"><span class="kx-ic">' + ICONS.download + '</span> ' + (multi ? 'حفظ الكل' : 'حفظ الصورة') + '</button>' +
+                    '  <button type="button" class="kx-btn" data-act="full-image"><span class="kx-ic">' + ICONS.eye + '</span> عرض كامل</button>' +
+                    '  <button type="button" class="kx-btn" data-act="again-image"><span class="kx-ic">' + ICONS.refresh + '</span> نسخة تانية</button>' +
+                    '</div>' +
+                    '<p class="kx-hint">لو التحميل مفتحش عندك، هتفتحلك الصورة في تاب أو بنعرضهالك كاملة — ومنها دوس مطولًا واحفظها.</p>';
+                items.forEach(function (item, i) {
+                    box.querySelector('[data-frame-save="' + i + '"]').addEventListener('click', function () {
+                        saveBlob(item.blob, 'khayal-' + Date.now() + '.webp', item);
+                    });
+                    box.querySelector('[data-frame="' + i + '"] img').addEventListener('click', function () {
+                        openFull(item, false);
+                    });
+                });
+                box.querySelector('[data-act="save-image"]').addEventListener('click', function () {
+                    items.forEach(function (item, i) {
+                        window.setTimeout(function () {
+                            saveBlob(item.blob, 'khayal-' + Date.now() + '-' + i + '.webp', item);
+                        }, i * 700);
+                    });
+                });
+                box.querySelector('[data-act="full-image"]').addEventListener('click', function () {
+                    openFull(first, false);
+                });
+                box.querySelector('[data-act="again-image"]').addEventListener('click', generateImage);
+            } else {
+                var parts = items;
+                var cur = startAt || 0;
+                box.innerHTML =
+                    '<div class="kx-frame kx-frame-video"><video controls playsinline loop autoplay muted data-mainvid src="' + parts[cur].src + '"></video></div>' +
+                    (parts[cur].hasSound ? '<div class="kx-actions kx-unmute-row"><button type="button" class="kx-btn kx-btn-primary" data-act="unmute"><span class="kx-ic">' + ICONS.sound + '</span> شغّل بالصوت</button></div>' : '') +
+                    (parts.length > 1
+                        ? '<div class="kx-parts">' +
+                          parts
+                              .map(function (_, i) {
+                                  return '<button type="button" class="kx-part' + (i === cur ? ' is-active' : '') + '" data-part="' + i + '">جزء ' + arNum(i + 1) + '</button>';
+                              })
+                              .join('') +
+                          '</div>' +
+                          '<p class="kx-hint">فيديو طويل من ' + arNum(parts.length) + ' أجزاء ورا بعض — كل جزء كمّل اللي قبله من آخر فريم.</p>'
+                        : '') +
+                    '<p class="kx-result-prompt">' + parts[0].prompt.replace(/</g, '&lt;') + '</p>' +
+                    (parts[0].english ? '<details class="kx-eng"><summary>اللي اتنفذ بالظبط (بالإنجليزي)</summary><p>' + parts[0].english.replace(/</g, '&lt;') + '</p></details>' : '') +
+                    '<p class="kx-badge"><span class="kx-ic">' + (parts[cur].hasSound ? ICONS.sound : ICONS.film) + '</span> ' + parts[parts.length - 1].providerName + ' · ' + arNum(parts[0].w) + '×' + arNum(parts[0].h) + (parts.length > 1 ? ' · ' + arNum(parts.length) + ' أجزاء' : ' · ' + arNum(Math.round(parts[0].secs)) + 'ث انتظار') + '</p>' +
+                    '<div class="kx-actions">' +
+                    '  <button type="button" class="kx-btn kx-btn-primary" data-act="save-video"><span class="kx-ic">' + ICONS.download + '</span> ' + (parts.length > 1 ? 'حفظ الجزء ده' : 'حفظ الفيديو') + '</button>' +
+                    (parts.length > 1 ? '  <button type="button" class="kx-btn" data-act="save-all-video"><span class="kx-ic">' + ICONS.download + '</span> حفظ كل الأجزاء</button>' : '') +
+                    '  <button type="button" class="kx-btn" data-act="full-video"><span class="kx-ic">' + ICONS.eye + '</span> عرض كامل</button>' +
+                    '  <button type="button" class="kx-btn" data-act="extend-video"><span class="kx-ic">' + ICONS.film + '</span> زوّد ' + arNum(vid.duration) + ' ثانية</button>' +
+                    '  <button type="button" class="kx-btn" data-act="again-video"><span class="kx-ic">' + ICONS.refresh + '</span> نسخة تانية</button>' +
+                    '</div>' +
+                    '<p class="kx-hint">"زوّد" بيولّد جزء جديد يكمل الفيديو من آخر فريم (صورة-لفيديو). لو التحميل مفتحش، دوس مطولًا على الفيديو واحفظه.</p>' +
+                    soundPanelHtml(parts[cur]);
+                var mainVid = box.querySelector('[data-mainvid]');
+                var unmuteBtn = box.querySelector('[data-act="unmute"]');
+                if (unmuteBtn)
+                    unmuteBtn.addEventListener('click', function () {
+                        mainVid.muted = false;
+                        mainVid.currentTime = 0;
+                        mainVid.play().catch(function () {});
+                    });
+                bindSoundPanel(box, parts, function () {
+                    return cur;
+                });
+                function showPart(i) {
+                    cur = i;
+                    mainVid.src = parts[i].src;
+                    mainVid.play().catch(function () {});
+                    box.querySelectorAll('.kx-part').forEach(function (b, j) {
+                        b.classList.toggle('is-active', j === i);
+                    });
+                }
+                /* sequential play: each part continues into the next automatically */
+                mainVid.addEventListener('ended', function () {
+                    if (cur + 1 < parts.length) showPart(cur + 1);
+                });
+                box.querySelectorAll('.kx-part').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        showPart(Number(b.getAttribute('data-part')) || 0);
+                    });
+                });
+                box.querySelector('[data-act="save-video"]').addEventListener('click', function () {
+                    saveBlob(parts[cur].blob, 'khayal-part' + (cur + 1) + '-' + Date.now() + vext(parts[cur].blob), parts[cur]);
+                });
+                var saveAllBtn = box.querySelector('[data-act="save-all-video"]');
+                if (saveAllBtn)
+                    saveAllBtn.addEventListener('click', function () {
+                        parts.forEach(function (item, i) {
+                            window.setTimeout(function () {
+                                saveBlob(item.blob, 'khayal-part' + (i + 1) + '-' + Date.now() + vext(item.blob), item);
+                            }, i * 800);
+                        });
+                    });
+                box.querySelector('[data-act="full-video"]').addEventListener('click', function () {
+                    openFull(parts[cur], false);
+                });
+                box.querySelector('[data-act="extend-video"]').addEventListener('click', extendVideo);
+                box.querySelector('[data-act="again-video"]').addEventListener('click', generateVideo);
+            }
+        }
+
+        function renderHistory(which) {
+            var list = which === 'image' ? img.history : vid.history;
+            var wrap = q('[data-history="' + which + '"]');
+            if (!wrap) return;
+            if (list.length <= 1) {
+                wrap.hidden = true;
+                return;
+            }
+            wrap.hidden = false;
+            var holder = wrap.querySelector('.kx-history');
+            holder.innerHTML = '';
+            list.slice(1).forEach(function (item) {
+                var b = el('button', 'kx-history-item');
+                b.type = 'button';
+                b.title = item.prompt;
+                if (which === 'image') {
+                    b.innerHTML = '<img alt="" src="' + item.src + '" />';
+                } else {
+                    b.innerHTML = '<video muted playsinline preload="metadata" src="' + item.src + '"></video><span class="kx-play">▶</span>';
+                }
+                b.addEventListener('click', function () {
+                    renderResult(which, [item]);
+                });
+                holder.appendChild(b);
+            });
+        }
+
+        function imageChain() {
+            if (img.model === 'auto') {
+                var orderKeys = img.quality === 'fast' ? FAST_ORDER : QUALITY_ORDER;
+                return orderKeys
+                    .map(function (key) {
+                        return IMAGE_PROVIDERS.filter(function (p) {
+                            return p.key === key;
+                        })[0];
+                    })
+                    .filter(Boolean);
+            }
+            return IMAGE_PROVIDERS.filter(function (p) {
+                return p.key === img.model;
+            });
+        }
+
+        function generateImage() {
+            if (img.busy) return;
+            var base = img.prompt.value.trim();
+            if (!base) {
+                img.prompt.focus();
+                return;
+            }
+            save('imgPrompt', base);
+            img.busy = true;
+            img.cancelled = false;
+            var errImg = q('[data-error="image"]');
+            errImg.hidden = true;
+            q('[data-result="image"]').hidden = true;
+
+            var hints = readHints(base);
+            var noteEl = q('[data-hint-note]');
+            noteEl.textContent = hints.notes.length ? 'فهمت من كلامك: ' + hints.notes.join(' · ') : '';
+
+            var sizeId = hints.shape === 'wide' ? 'wide' : hints.shape === 'tall' ? 'portrait' : hints.shape === 'square' ? 'square' : img.size;
+            var styleId = hints.style || img.style;
+            var size = IMG_SIZES.filter(function (s) {
+                return s.id === sizeId;
+            })[0] || IMG_SIZES[0];
+            var style = STYLES.filter(function (s) {
+                return s.id === styleId;
+            })[0] || STYLES[0];
+
+            var genBtn = q('[data-act="gen-image"]');
+            genBtn.disabled = true;
+            genBtn.innerHTML = '<span class="kx-spinner"></span> جاري التوليد…';
+            var stage = startStage('image', 'بنفهم الوصف…');
+            var timerId = tickStart('image');
+            var started = Date.now();
+            var total = Math.max(1, Math.min(4, Number(img.count) || 1));
+
+            var prep = buildPrompt(base, 'image', img.smart).then(function (info) {
+                return reviewStep('image', info);
+            });
+
+            prep.then(function (info) {
+                if (img.cancelled) return null;
+                var english = info.english;
+                if (info.notes.length) noteEl.textContent = (hints.notes.length ? 'فهمت من كلامك: ' + hints.notes.join(' · ') + ' · ' : '') + info.notes.join(' · ');
+                var negRaw = [q('[data-neg-input]').value.trim(), info.negative].filter(Boolean).join(', ');
+                var full = english + style.suffix + ', highly detailed, sharp focus';
+                var chain = imageChain();
+                var items = [];
+
+                function makeOne(idx) {
+                    if (img.cancelled) return Promise.reject(new Error('cancelled'));
+                    if (idx >= total) return Promise.resolve();
+                    if (total > 1) stage.text.textContent = 'بنولّد الصورة ' + arNum(idx + 1) + ' من ' + arNum(total) + '…';
+                    var attempt = 0;
+                    function tryNext() {
+                        if (img.cancelled) return Promise.reject(new Error('cancelled'));
+                        if (attempt >= chain.length) return Promise.reject(new Error('chain-done'));
+                        var provider = chain[attempt];
+                        attempt += 1;
+                        var tag = img.model === 'auto' ? provider.name + ' (' + arNum(attempt) + ' من ' + arNum(chain.length) + ')' : provider.name;
+                        stage.text.textContent = 'بنحاول ' + tag + '…';
+                        logLine('image', tag + '… بنحاول', 'run');
+                        return provider
+                            .run({
+                                text: full,
+                                w: size.w,
+                                h: size.h,
+                                quality: img.quality,
+                                seed: null,
+                                neg: negRaw,
+                                model: provider.key === 'horde' ? q('[data-horde-select]').value || null : null,
+                                cancelled: function () {
+                                    return img.cancelled;
+                                },
+                                onTick: function (secs) {
+                                    stage.text.textContent = tag + ' بتشتغل… ' + arNum(secs) + 'ث';
+                                },
+                                onQueue: function (pos, wait) {
+                                    stage.text.textContent = pos > 0 ? tag + ': دورك في الطابور ' + arNum(pos) + ' (حوالي ' + arNum(wait) + 'ث)' : tag + ': الصورة بتتولد دلوقتي…';
+                                },
+                            })
+                            .then(function (blob) {
+                                logLine('image', provider.name + ' نجحت ✓', 'ok');
+                                return { blob: blob, provider: provider };
+                            })
+                            .catch(function (err) {
+                                var reason = err && err.quota ? 'حصتها خلصت' : err && err.status ? 'مش متاحة (' + arNum(err.status) + ')' : 'مش متاحة';
+                                logLine('image', provider.name + ': ' + reason + (attempt < chain.length ? ' — بنكمل' : ''), 'fail');
+                                if (attempt >= chain.length) throw err;
+                                return sleep(400).then(tryNext);
+                            });
+                    }
+                    return tryNext().then(function (result) {
+                        return imageDims(result.blob, size.w, size.h).then(function (dims) {
+                            items.push({
+                                kind: 'image',
+                                src: URL.createObjectURL(result.blob),
+                                blob: result.blob,
+                                prompt: base,
+                                w: dims.w,
+                                h: dims.h,
+                                providerName: result.provider.name,
+                                secs: Math.round((Date.now() - started) / 1000),
+                            });
+                            return makeOne(idx + 1);
+                        });
+                    });
+                }
+
+                return makeOne(0).then(function () {
+                    return items;
+                });
+            })
+                .then(function (items) {
+                    if (!items || !items.length) return;
+                    stage.bar.style.width = '100%';
+                    stage.box.hidden = true;
+                    img.current = items[0];
+                    img.history = items.concat(img.history).slice(0, 12);
+                    renderResult('image', items);
+                    renderHistory('image');
+                })
+                .catch(function (err) {
+                    if (err && err.message === 'cancelled') return;
+                    errImg.hidden = false;
+                    errImg.querySelector('p').textContent = imageErrorText(err);
+                })
+                .then(function () {
+                    stopTimer(timerId);
+                    img.busy = false;
+                    genBtn.disabled = false;
+                    genBtn.innerHTML = '<span class="kx-gen-icon">' + ICONS.spark + '</span> ولّد الصورة';
+                });
+        }
+
+        /* ---------------- video studio ---------------- */
+        var vid = {
+            prompt: q('#kx-vid-prompt'),
+            aspect: load('aspect', 'wide'),
+            duration: load('duration', 3.5),
+            sound: load('vidSound', false),
+            model: load('vidModel', 'auto'),
+            busy: false,
+            cancelled: false,
+            current: null,
+            history: [],
+            parts: [],
+            lastEnglish: '',
+            lastAspect: null,
+        };
+        vid.prompt.value = load('vidPrompt', '');
+
+        function vidModelChips() {
+            var list = [{ id: 'auto', label: 'تلقائي · الأسرع' }];
+            VIDEO_PROVIDERS.forEach(function (p) {
+                list.push({ id: p.key, label: p.name });
+            });
+            return list;
+        }
+
+        function renderVideoChips() {
+            chips(q('[data-chips="aspect"]'), VIDEO_ASPECTS, vid.aspect, function (id) {
+                vid.aspect = id;
+                save('aspect', id);
+                renderVideoChips();
+            });
+            chips(q('[data-chips="duration"]'), [
+                { id: 2, label: '٢ ثانية' },
+                { id: 3.5, label: '٣.٥ ثانية' },
+                { id: 5, label: '٥ ثواني' },
+            ], vid.duration, function (id) {
+                vid.duration = id;
+                save('duration', id);
+                renderVideoChips();
+            });
+            chips(q('[data-chips="vidsound"]'), [
+                { id: 'off', label: 'بدون صوت · الأسرع' },
+                { id: 'on', label: 'بصوت أصلي من الذكاء' },
+            ], vid.sound ? 'on' : 'off', function (id) {
+                vid.sound = id === 'on';
+                save('vidSound', vid.sound);
+                renderVideoChips();
+            });
+            q('[data-vidsound-note]').textContent = vid.sound
+                ? 'الفيديو هيتولد بصوته من الموديل نفسه (إل تي إكس ٢.٣). بياخد أطول وقت (حوالي دقيقة ونص) وحصة أكبر من الشبكة، فهتقدر تعمل فيديوهات أقل. ولو الحصة خلصت هيكمل بفيديو من غير صوت وتقدر تضيف الصوت بعده.'
+                : 'الأسرع والأوفر في الحصة. تقدر تضيف صوت بعد ما الفيديو يطلع من زرار "ضيف صوت" تحت الفيديو.';
+            chips(q('[data-chips="vidmodel"]'), vidModelChips(), vid.model, function (id) {
+                vid.model = id;
+                save('vidModel', id);
+                renderVideoChips();
+            });
+            chips(q('[data-chips="vidideas"]'), VID_IDEAS.map(function (t) {
+                return { id: t, label: t };
+            }), null, function (id) {
+                vid.prompt.value = id;
+                save('vidPrompt', id);
+            }, 'kx-chip-idea');
+        }
+        renderVideoChips();
+
+        function videoChain() {
+            if (vid.model === 'auto') {
+                var silent = VIDEO_PROVIDERS.filter(function (p) {
+                    return !p.hasAudio;
+                });
+                if (!vid.sound) return silent;
+                return VIDEO_PROVIDERS.filter(function (p) {
+                    return p.hasAudio;
+                }).concat(silent);
+            }
+            return VIDEO_PROVIDERS.filter(function (p) {
+                return p.key === vid.model;
+            });
+        }
+
+        function generateVideo() {
+            if (vid.busy) return;
+            var base = vid.prompt.value.trim();
+            if (!base) {
+                vid.prompt.focus();
+                return;
+            }
+            save('vidPrompt', base);
+            vid.busy = true;
+            vid.cancelled = false;
+            var errVid = q('[data-error="video"]');
+            errVid.hidden = true;
+            q('[data-result="video"]').hidden = true;
+
+            var hints = readHints(base);
+            var noteEl = q('[data-hint-note-video]');
+            noteEl.textContent = hints.notes.length ? 'فهمت من كلامك: ' + hints.notes.join(' · ') : '';
+            var aspectId = hints.shape === 'tall' ? 'tall' : hints.shape === 'square' ? 'square' : hints.shape === 'wide' ? 'wide' : vid.aspect;
+            var aspect = VIDEO_ASPECTS.filter(function (a) {
+                return a.id === aspectId;
+            })[0] || VIDEO_ASPECTS[0];
+
+            var genBtn = q('[data-act="gen-video"]');
+            genBtn.disabled = true;
+            genBtn.innerHTML = '<span class="kx-spinner"></span> بنولّد الفيديو…';
+            var stage = startStage('video', 'بنفهم الوصف…');
+            var timerId = tickStart('video');
+            var started = Date.now();
+
+            var prep = buildPrompt(base, 'video', img.smart).then(function (info) {
+                return reviewStep('video', info);
+            });
+
+            prep.then(function (info) {
+                if (vid.cancelled) return null;
+                var english = info.english;
+                if (info.notes.length) noteEl.textContent = (hints.notes.length ? 'فهمت من كلامك: ' + hints.notes.join(' · ') + ' · ' : '') + info.notes.join(' · ');
+                var wantsStatic = /ثابت|من غير حركة|بدون حركة/.test(base);
+                var full = english + (wantsStatic ? ', static locked-off camera, subtle natural motion' : ', high detail, natural motion, smooth');
+                var soundLine = info.sound || '';
+                var frameSeed = Math.floor(Math.random() * 1000000);
+                var frameP = null;
+                function getFrame() {
+                    if (!frameP) {
+                        stage.text.textContent = 'بنرسم أول لقطة من وصفك…';
+                        frameP = pollFetch(pollinationsUrl(english + ', high detail, sharp focus', aspect.ltx.w, aspect.ltx.h, 'sana', frameSeed), {
+                            cancelled: function () {
+                                return vid.cancelled;
+                            },
+                            onTick: function () {},
+                        });
+                    }
+                    return frameP;
+                }
+                vid.lastEnglish = full;
+                vid.lastSound = soundLine;
+                vid.lastAspect = aspect;
+                var chain = videoChain();
+                var attempt = 0;
+                function tryNext() {
+                    if (vid.cancelled) return Promise.reject(new Error('cancelled'));
+                    if (attempt >= chain.length) return Promise.reject(new Error('chain-done'));
+                    var provider = chain[attempt];
+                    attempt += 1;
+                    var tag = vid.model === 'auto' ? provider.name + ' (' + arNum(attempt) + ' من ' + arNum(chain.length) + ')' : provider.name;
+                    stage.text.textContent = 'بنحاول ' + tag + '…';
+                    logLine('video', tag + '… بنحاول', 'run');
+                    function runOnce(triesLeft) {
+                        return provider
+                            .run({
+                                text: full,
+                                neg: info.negative,
+                                sound: soundLine,
+                                getFrame: getFrame,
+                                aspect: aspect,
+                                duration: vid.duration,
+                                quality: 'quality',
+                                seed: null,
+                                cancelled: function () {
+                                    return vid.cancelled;
+                                },
+                                onTick: function (secs) {
+                                    stage.text.textContent = tag + ' بتشتغل… ' + arNum(secs) + 'ث (الفيديو بياخد وقت)';
+                                },
+                            })
+                            .catch(function (err) {
+                                if (triesLeft > 1 && !vid.cancelled && !isQuotaError(err)) {
+                                    logLine('video', provider.name + ': مش جاهزة دلوقتي — بنستنى ونحاول تاني', 'run');
+                                    stage.text.textContent = 'بنستنى ' + provider.name + ' تفوق…';
+                                    return sleep(12000).then(function () {
+                                        return runOnce(triesLeft - 1);
+                                    });
+                                }
+                                throw err;
+                            });
+                    }
+                    return runOnce(2)
+                        .then(function (blob) {
+                            logLine('video', provider.name + ' نجحت ✓', 'ok');
+                            return { blob: blob, provider: provider };
+                        })
+                        .catch(function (err) {
+                            var reason = err && err.quota ? 'حصتها خلصت' : err && err.status ? 'مش متاحة (' + arNum(err.status) + ')' : 'مش متاحة';
+                            logLine('video', provider.name + ': ' + reason + (attempt < chain.length ? ' — بنكمل' : ''), 'fail');
+                            if (attempt >= chain.length) throw err;
+                            return sleep(400).then(tryNext);
+                        });
+                }
+                return tryNext().then(function (result) {
+                    return videoDims(result.blob).then(function (dims) {
+                        return {
+                            blob: result.blob,
+                            provider: result.provider,
+                            w: dims.w || aspect.w,
+                            h: dims.h || aspect.h,
+                        };
+                    });
+                });
+            })
+                .then(function (result) {
+                    if (!result) return;
+                    var item = {
+                        kind: 'video',
+                        src: URL.createObjectURL(result.blob),
+                        blob: result.blob,
+                        prompt: base,
+                        w: result.w,
+                        h: result.h,
+                        providerName: result.provider.name,
+                        providerKey: result.provider.key,
+                        hasSound: !!result.provider.hasAudio,
+                        english: vid.lastEnglish,
+                        soundInfo: vid.lastSound,
+                        secs: Math.round((Date.now() - started) / 1000),
+                    };
+                    vid.current = item;
+                    vid.parts = [item];
+                    vid.history = [item].concat(vid.history).slice(0, 6);
+                    stage.bar.style.width = '100%';
+                    stage.box.hidden = true;
+                    renderResult('video', vid.parts);
+                    renderHistory('video');
+                })
+                .catch(function (err) {
+                    if (err && err.message === 'cancelled') return;
+                    errVid.hidden = false;
+                    errVid.querySelector('p').textContent = videoErrorText(err);
+                })
+                .then(function () {
+                    stopTimer(timerId);
+                    vid.busy = false;
+                    genBtn.disabled = false;
+                    genBtn.innerHTML = '<span class="kx-gen-icon">' + ICONS.film + '</span> ولّد الفيديو';
+                });
+        }
+
+        /* Continue the current video: last frame -> image-to-video on LTX (verified today). */
+        function extendVideo() {
+            if (vid.busy || !vid.parts.length || !vid.lastEnglish) return;
+            var lastKey = vid.parts[vid.parts.length - 1].providerKey;
+            var ltx =
+                VIDEO_PROVIDERS.filter(function (p) {
+                    return p.canExtend && p.key === lastKey;
+                })[0] ||
+                VIDEO_PROVIDERS.filter(function (p) {
+                    return p.canExtend;
+                })[0];
+            if (!ltx) return;
+            vid.busy = true;
+            vid.cancelled = false;
+            var errVid = q('[data-error="video"]');
+            errVid.hidden = true;
+            var started = Date.now();
+            var stage = startStage('video', 'بنجهز آخر فريم…');
+            var timerId = tickStart('video');
+            var lastPart = vid.parts[vid.parts.length - 1];
+            logLine('video', 'بنكمّل الفيديو من آخر فريم…', 'run');
+            lastFrameOf(lastPart.blob)
+                .then(function (frameBlob) {
+                    if (vid.cancelled) return null;
+                    stage.text.textContent = 'بنولّد الجزء ' + arNum(vid.parts.length + 1) + '… (صورة-لفيديو)';
+                    return ltx.extend({
+                        frameBlob: frameBlob,
+                        text: vid.lastEnglish + ', same scene, the motion continues seamlessly',
+                        sound: vid.lastSound || '',
+                        aspect: vid.lastAspect || VIDEO_ASPECTS[0],
+                        duration: vid.duration,
+                        seed: null,
+                        cancelled: function () {
+                            return vid.cancelled;
+                        },
+                        onTick: function (secs) {
+                            stage.text.textContent = 'الجزء ' + arNum(vid.parts.length + 1) + ' بيتولّد… ' + arNum(secs) + 'ث';
+                        },
+                    });
+                })
+                .then(function (blob) {
+                    if (!blob) return;
+                    return videoDims(blob).then(function (dims) {
+                        var item = {
+                            kind: 'video',
+                            src: URL.createObjectURL(blob),
+                            blob: blob,
+                            prompt: lastPart.prompt,
+                            w: dims.w || lastPart.w,
+                            h: dims.h || lastPart.h,
+                            providerName: ltx.name + ' (تكملة)',
+                            providerKey: ltx.key,
+                            hasSound: !!ltx.hasAudio,
+                            english: lastPart.english,
+                            soundInfo: lastPart.soundInfo,
+                            secs: Math.round((Date.now() - started) / 1000),
+                        };
+                        vid.parts = vid.parts.concat([item]);
+                        vid.current = item;
+                        vid.history = [item].concat(vid.history).slice(0, 6);
+                        logLine('video', 'الجزء ' + arNum(vid.parts.length) + ' جاهز ✓ (' + arNum(vid.parts.length) + ' أجزاء ورا بعض)', 'ok');
+                        stage.bar.style.width = '100%';
+                        stage.box.hidden = true;
+                        renderResult('video', vid.parts);
+                        renderHistory('video');
+                    });
+                })
+                .catch(function (err) {
+                    if (err && err.message === 'cancelled') return;
+                    stage.box.hidden = true;
+                    errVid.hidden = false;
+                    errVid.querySelector('p').textContent = isQuotaError(err)
+                        ? 'حصة الفيديو خلصت في النص — الأجزاء اللي اتعملت موجودة فوق واحفظها. جرب تكمل بعد ما الحصة تتجدد.'
+                        : 'التكملة مكملتش دلوقتي. الأجزاء اللي اتعملت موجودة — جرب "زوّد" تاني بعد شوية.';
+                    logLine('video', 'التكملة وقفت: ' + (isQuotaError(err) ? 'الحصة خلصت' : 'مش متاحة'), 'fail');
+                })
+                .then(function () {
+                    stopTimer(timerId);
+                    vid.busy = false;
+                });
+        }
+
+        /* ---------------- enhance ---------------- */
+        function bindEnhance(btn, target, which) {
+            btn.addEventListener('click', function () {
+                var text = target.value.trim();
+                if (!text) {
+                    target.focus();
+                    return;
+                }
+                var original = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<span class="kx-ic">' + ICONS.spark + '</span> بيحسّن…';
+                enhancePrompt(text)
+                    .then(function (better) {
+                        if (better && better.length > 6 && better !== text) {
+                            target.value = better;
+                            save(which === 'video' ? 'vidPrompt' : 'imgPrompt', better);
+                        }
+                    })
+                    .catch(function () {
+                        /* keep the original prompt */
+                    })
+                    .then(function () {
+                        btn.disabled = false;
+                        btn.innerHTML = original;
+                    });
+            });
+        }
+        bindEnhance(q('[data-act="enhance"]'), img.prompt, 'image');
+        bindEnhance(q('[data-act="enhance-video"]'), vid.prompt, 'video');
+
+        q('[data-act="gen-image"]').addEventListener('click', generateImage);
+        q('[data-act="retry-image"]').addEventListener('click', generateImage);
+        q('[data-act="gen-video"]').addEventListener('click', generateVideo);
+        q('[data-act="retry-video"]').addEventListener('click', generateVideo);
+
+        [img.prompt, vid.prompt].forEach(function (ta) {
+            ta.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    if (ta === img.prompt) generateImage();
+                    else generateVideo();
+                }
+            });
+        });
+
+        /* ---------------- chat studio ---------------- */
+        var WELCOME = 'أهلاً بيك في خيال! اسألني أي حاجة، أو جرب واحدة من الأفكار اللي تحت ✨';
+        var chat = {
+            messages: [{ role: 'assistant', content: WELCOME }],
+            sending: false,
+        };
+        var chatList = q('.kx-chat-list');
+        var chatIdeas = q('.kx-chat-ideas');
+        var chatInput = q('.kx-chat-textarea');
+        var chatSend = q('.kx-send');
+        var chatClear = q('.kx-clear');
+
+        function renderChat(note) {
+            chatList.innerHTML = '';
+            chat.messages.forEach(function (m) {
+                var wrap = el('div', 'kx-msg ' + (m.role === 'user' ? 'is-user' : 'is-assistant') + (m.failed ? ' is-failed' : ''));
+                wrap.appendChild(el('div', 'kx-msg-bubble', m.content.replace(/</g, '&lt;')));
+                if (m.failed) {
+                    var rb = el('button', 'kx-btn kx-btn-small', 'إعادة الإرسال');
+                    rb.type = 'button';
+                    rb.addEventListener('click', retryLast);
+                    wrap.appendChild(rb);
+                }
+                chatList.appendChild(wrap);
+            });
+            if (chat.sending) {
+                var typing = el('div', 'kx-msg is-assistant');
+                typing.innerHTML =
+                    '<div class="kx-msg-bubble kx-typing"><span></span><span></span><span></span><span class="kx-typing-note">' +
+                    (note || 'بيكتب…') +
+                    '</span></div>';
+                chatList.appendChild(typing);
+            }
+            chatList.scrollTop = chatList.scrollHeight;
+            chatIdeas.hidden = chat.messages.length > 1;
+            chatClear.hidden = chat.messages.length <= 1;
+        }
+
+        function sendChat(text) {
+            var clean = (text || '').trim();
+            if (!clean || chat.sending) return;
+            chat.messages.push({ role: 'user', content: clean });
+            chatInput.value = '';
+            chat.sending = true;
+            renderChat();
+            var history = chat.messages
+                .filter(function (m) {
+                    return !m.failed;
+                })
+                .slice(-10)
+                .map(function (m) {
+                    return { role: m.role, content: m.content };
+                });
+            askAI(history, function (note) {
+                renderChat(note);
+            })
+                .then(function (reply) {
+                    chat.messages.push({ role: 'assistant', content: reply });
+                })
+                .catch(function (err) {
+                    chat.messages.push({ role: 'assistant', content: chatErrorText(err), failed: true });
+                })
+                .then(function () {
+                    chat.sending = false;
+                    renderChat();
+                });
+        }
+
+        function retryLast() {
+            var lastUser = null;
+            for (var i = chat.messages.length - 1; i >= 0; i -= 1) {
+                if (chat.messages[i].role === 'user') {
+                    lastUser = chat.messages[i];
+                    break;
+                }
+            }
+            if (!lastUser) return;
+            if (chat.messages.length && chat.messages[chat.messages.length - 1].failed) chat.messages.pop();
+            chat.messages.pop();
+            sendChat(lastUser.content);
+        }
+
+        chips(chatIdeas, CHAT_IDEAS.map(function (t) {
+            return { id: t, label: t };
+        }), null, function (id) {
+            sendChat(id);
+        }, 'kx-chip-idea');
+
+        chatSend.addEventListener('click', function () {
+            sendChat(chatInput.value);
+        });
+        chatInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendChat(chatInput.value);
+            }
+        });
+        chatClear.addEventListener('click', function () {
+            chat.messages = [{ role: 'assistant', content: 'اتمسحت المحادثة. اسألني أي حاجة من جديد ✨' }];
+            renderChat();
+        });
+        renderChat();
+
+        /* ---------------- boot ---------------- */
+        probeAll(false);
+
+        var selftest = /[?&]selftest=1/.test(window.location.search);
+        if (selftest) {
+            setTab('services');
+            window.setTimeout(function () {
+                q('[data-act="deep-test"]').click();
+            }, 800);
+        }
+
+        return {
+            destroy: function () {
+                root.innerHTML = '';
+            },
+        };
+    }
+
+    window.KhayalCore = { mount: mount, _dbg: { mix: mixSoundIntoVideo, synth: synthAmbience, tts: ttsVoice, dec: decodeAudioBlob, ai: aiSound, build: buildPrompt } };
+})();
+
+export {};
+
+</script>
+<script>
+(function () {
+  var root = document.getElementById('kx-root');
+  if (window.KhayalCore && window.KhayalCore.mount) window.KhayalCore.mount(root, { sandbox: false });
+})();
+</script>
+</body>
+</html>
+</body>
+</html>
